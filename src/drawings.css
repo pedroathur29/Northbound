@@ -13,10 +13,10 @@
 /* ── field chart (introduction) ───────────────────────── */
 .fieldchart { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 3rem; border-top: 1px solid rgb(21 24 26 / 0.18); padding-top: 3rem; }
 .chart { grid-column: 1 / span 8; }
-.chart svg, .suns svg { width: 100%; height: auto; display: block; overflow: visible; }
-.chart text, .suns text { font-family: var(--serif); font-style: italic; fill: var(--basalt); }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { font-family: var(--serif); font-style: italic; fill: var(--basalt); }
 .chart text { font-size: 17px; paint-order: stroke; stroke: var(--ice); stroke-width: 4px; stroke-linejoin: round; }
-.chart .small, .suns .small { font-family: var(--sans); font-style: normal; font-size: 12px; fill: #5d6361; }
+.chart .small { font-family: var(--sans); font-style: normal; font-size: 12px; fill: #5d6361; }
 .chart .big { font-size: 30px; fill: #1f4a60; }
 .chart .grid { stroke: rgb(21 24 26 / 0.12); stroke-width: 1; }
 .chart .arctic { stroke: #9a5f3c; stroke-width: 1.5; stroke-dasharray: 10 7; }
@@ -46,13 +46,27 @@
 .fact[aria-pressed='true'] b { color: #9a3d1c; }
 .fact[data-layer='ice'][aria-pressed='true'] b { color: #2f6a86; }
 .suns { grid-column: 3 / span 8; }
-.suns .horizon { stroke: currentColor; stroke-width: 1.2; }
-.suns .tick { stroke: currentColor; }
-.suns .hatch { stroke: rgb(21 24 26 / 0.16); }
-.suns .sun { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; transition: stroke-dashoffset 2.2s var(--ease-in-out); }
-.suns .sun--june { stroke: #b4792a; }
-.suns .sun--dec { stroke: #2f6a86; }
-.js .fieldchart:not(.is-in) .sun { stroke-dashoffset: 1; }
+.suns__title { margin: 0; font-family: var(--serif); font-weight: 300; font-size: var(--t-xl); line-height: 1.15; }
+.suns__how { margin: 0.5rem 0 2rem; font-size: var(--t-sm); color: #4d5351; }
+.day { margin-bottom: 1.25rem; }
+.day__name { margin: 0 0 0.5rem; font-size: var(--t-sm); }
+.day__name b { font-family: var(--serif); font-weight: 400; font-size: var(--t-lg); margin-right: 0.5rem; }
+.day__bar { position: relative; height: 3rem; background: linear-gradient(90deg, #202b38 var(--dawn, 0%), #7d8ea1 var(--dawn, 0%) var(--nightfall, 100%), #202b38 var(--nightfall, 100%)); }
+.day__bar--bright { background: #7d8ea1; }
+.day__sun { position: absolute; top: 0; bottom: 0; left: var(--rise); width: calc(var(--set) - var(--rise)); background: #e3ac5c; transform-origin: left; transition: transform 1.4s var(--ease); }
+.js .fieldchart:not(.is-in) .day__sun { transform: scaleX(0); }
+.day__times { position: relative; height: 1.4rem; margin: 0.25rem 0 0; font-size: var(--t-xs); font-variant-numeric: tabular-nums; }
+.day__times span { position: absolute; white-space: nowrap; }
+.day__times span:first-child { left: var(--rise); }
+.day__times span:last-child { right: calc(100% - var(--set)); }
+/* a short day is too narrow to hold both labels inside it */
+.day:nth-of-type(2) .day__times span:first-child { left: auto; right: calc(100% - var(--rise)); }
+.day:nth-of-type(2) .day__times span:last-child { right: auto; left: var(--set); }
+.suns__axis { display: flex; justify-content: space-between; padding-top: 0.5rem; border-top: 1px solid rgb(21 24 26 / 0.3); font-size: var(--t-xs); color: #4d5351; }
+.suns__legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 1rem 0 0; padding: 0; font-size: var(--t-xs); }
+.suns__legend li::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 0.5rem; background: #e3ac5c; }
+.suns__legend .is-dusk::before { background: #7d8ea1; }
+.suns__legend .is-night::before { background: #202b38; }
 .js .fieldchart:not(.is-in) .volcano > g { transform: scale(0); }
 
 /* ── expedition instruments ───────────────────────────── */

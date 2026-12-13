@@ -10,28 +10,6 @@ const RAD = Math.PI / 180;
 /* deterministic noise, so every drawing is the same on every visit */
 const rnd = (seed) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 
-/* ── sun path, computed for Reykjavík ──────────────────── */
-const LAT = 64.15;
-const DECL = [-21.3, -13, -2.4, 9.6, 18.8, 23.3, 21.6, 14.2, 3.2, -8.4, -18.4, -23.3];
-const altitude = (hour, decl) =>
-  Math.asin(Math.sin(LAT * RAD) * Math.sin(decl * RAD) +
-    Math.cos(LAT * RAD) * Math.cos(decl * RAD) * Math.cos((hour - 12) * 15 * RAD)) / RAD;
-
-const SW = 600, SH = 290, HORIZON = 136;
-const sx = (h) => 20 + (h / 24) * (SW - 40);
-const sy = (alt) => HORIZON - alt * 2.2;
-const sunPath = (decl) => {
-  let d = '';
-  for (let h = 0; h <= 24.001; h += 0.5) d += `${d ? 'L' : 'M'}${f(sx(h))} ${f(sy(altitude(h, decl)))}`;
-  return d;
-};
-const sunFrame = () => {
-  let s = `<rect x="20" y="${HORIZON}" width="${SW - 40}" height="${SH - HORIZON - 22}" fill="url(#night)"/>
-    <line class="horizon" x1="20" x2="${SW - 20}" y1="${HORIZON}" y2="${HORIZON}"/>`;
-  for (let h = 0; h <= 24; h += 3) s += `<line class="tick" x1="${sx(h)}" x2="${sx(h)}" y1="${HORIZON - 4}" y2="${HORIZON + 4}"/><text class="small" x="${sx(h)}" y="${SH - 6}" text-anchor="middle">${h}h</text>`;
-  return `<defs><pattern id="night" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="hatch"/></pattern></defs>${s}`;
-};
-
 /* ── the chart of Iceland ──────────────────────────────── */
 const px = (lon) => 20 + ((lon + 24.8) / 11.8) * 960;
 const py = (lat) => 30 + ((66.72 - lat) / 3.45) * 650;
@@ -112,15 +90,24 @@ function chart() {
   });
 }
 
+/* two real days side by side, each one a 24-hour strip */
 function sunCompare() {
   const el = $('[data-draw="suns"]');
   if (!el) return;
-  el.innerHTML = `<svg viewBox="0 0 ${SW} ${SH}" role="img" aria-label="Altura do sol ao longo de 24 horas em Reykjavík: em junho quase não se põe; em dezembro mal passa do horizonte.">
-    ${sunFrame()}
-    <path class="sun sun--june" pathLength="1" d="${sunPath(23.4)}"/><path class="sun sun--dec" pathLength="1" d="${sunPath(-23.4)}"/>
-    <text class="note note--june" x="${sx(12)}" y="${sy(49.3) - 10}" text-anchor="middle">junho, 21 h de sol</text>
-    <text class="note" x="${sx(12)}" y="${sy(2.4) - 12}" text-anchor="middle">dezembro, 4 h</text>
-  </svg>`;
+  const at = (h, m = 0) => `${f(((h + m / 60) / 24) * 100)}%`;
+  const day = (name, hours, rise, set, dusk, riseText, setText) => `<div class="day">
+    <p class="day__name"><b>${name}</b> ${hours} horas de sol</p>
+    <div class="day__bar${dusk ? '' : ' day__bar--bright'}" style="--rise:${rise};--set:${set};${dusk ? `--dawn:${dusk[0]};--nightfall:${dusk[1]}` : ''}" role="img" aria-label="${name}: o sol nasce às ${riseText} e se põe às ${setText}.">
+      <i class="day__sun"></i>
+    </div>
+    <p class="day__times" aria-hidden="true" style="--rise:${rise};--set:${set}"><span>nasce ${riseText}</span><span>se põe ${setText}</span></p>
+  </div>`;
+  el.innerHTML = `<h3 class="suns__title">O mesmo lugar, dois dias bem diferentes</h3>
+    <p class="suns__how">Cada barra são as 24 horas de um dia em Reykjavík. O amarelo é o tempo com sol.</p>
+    ${day('Junho', 21, at(2, 52), at(23, 56), null, '2h52', '23h56')}
+    ${day('Dezembro', 4, at(11, 19), at(15, 29), [at(10), at(16, 48)], '11h19', '15h29')}
+    <div class="suns__axis" aria-hidden="true"><span>meia-noite</span><span>6h</span><span>meio-dia</span><span>18h</span><span>meia-noite</span></div>
+    <ul class="suns__legend"><li class="is-day">Sol no céu</li><li class="is-dusk">Claro, mas sem sol</li><li class="is-night">Escuro</li></ul>`;
 }
 
 /* ── 1. aurora: a sky you can turn up ──────────────────── */
