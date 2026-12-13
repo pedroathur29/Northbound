@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Northbound — Expedições e refúgios na Islândia</title>
+    <meta name="description" content="A Northbound planeja viagens em grupos pequenos pelas geleiras, campos de lava e praias negras da Islândia, com hospedagem em arquitetura feita para a paisagem." />
+    <meta name="theme-color" content="#15181a" />
+    <link rel="icon" href="/Northbound/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <link rel="preload" as="image" fetchpriority="high"
+      href="https://images.unsplash.com/photo-1500043357865-c6b8827edf10?auto=format&fit=crop&w=1600&q=72"
+      imagesrcset="https://images.unsplash.com/photo-1500043357865-c6b8827edf10?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1500043357865-c6b8827edf10?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1500043357865-c6b8827edf10?auto=format&fit=crop&w=2200&q=72 2200w"
+      imagesizes="100vw" />
+    <script type="module" crossorigin src="/Northbound/assets/index-CRRQFgXH.js"></script>
+    <link rel="stylesheet" crossorigin href="/Northbound/assets/index-CZI95bga.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Pular para o conteúdo</a>
+
+    <!-- Meridian: the page is a journey north. Latitude follows the scroll. -->
+    <aside class="meridian" aria-hidden="true">
+      <div class="meridian__track"><span class="meridian__fill"></span><span class="meridian__tick"></span></div>
+      <div class="meridian__read">
+        <span class="meridian__lat">63°24′N</span>
+        <span class="meridian__place">Reynisfjara</span>
+      </div>
+    </aside>
+
+    <header class="nav" data-theme="dark">
+      <a class="wordmark" href="#top" aria-label="Northbound, voltar ao início">
+        <span class="wordmark__type">N<span class="wordmark__o">o</span>rthbound</span>
+      </a>
+      <nav class="nav__links" aria-label="Principal">
+        <a href="#atlas">Atlas</a>
+        <a href="#expeditions">Expedições</a>
+        <a href="#shelters">Refúgios</a>
+        <a href="#light">Luz</a>
+      </nav>
+      <a class="nav__cta" href="#enquire">Planejar viagem</a>
+      <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="nav__menu-label">Menu</span>
+        <span class="nav__menu-lines" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </header>
+
+    <div class="menu" id="menu" hidden>
+      <nav class="menu__inner" aria-label="Menu">
+        <a href="#atlas"><span>Atlas</span><small>Seis lugares no limite</small></a>
+        <a href="#expeditions"><span>Expedições</span><small>Gelo, fogo, água, céu</small></a>
+        <a href="#shelters"><span>Refúgios</span><small>Três casas na paisagem</small></a>
+        <a href="#light"><span>Luz</span><small>Escolha o seu mês</small></a>
+        <a href="#enquire"><span>Planejar viagem</span><small>Fale com a gente</small></a>
+      </nav>
+    </div>
+
+    <main id="main">
+      <!-- HERO ─────────────────────────────────────────── -->
+      <section class="hero" id="top" data-lat="63.40" data-place="Reynisfjara">
+        <figure class="hero__media">
+          <img alt="Ondas do Atlântico quebrando na areia preta de Reynisfjara, sob falésias cobertas de névoa" sizes="100vw" fetchpriority="high" decoding="async" / src="https://images.unsplash.com/photo-1500043357865-c6b8827edf10?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1500043357865-c6b8827edf10?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1500043357865-c6b8827edf10?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1500043357865-c6b8827edf10?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1500043357865-c6b8827edf10?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1500043357865-c6b8827edf10?auto=format&fit=crop&w=2200&q=72 2200w">
+        </figure>
+        <div class="hero__shade" aria-hidden="true"></div>
+
+        <div class="hero__content">
+          <p class="hero__kicker" data-hero-in>Expedições e refúgios na Islândia</p>
+          <h1 class="hero__title">
+            <span class="line"><span data-hero-line>Uma terra</span></span>
+            <span class="line line--indent"><span data-hero-line>ainda em</span></span>
+            <span class="line"><span data-hero-line>formação.</span></span>
+          </h1>
+        </div>
+
+        <div class="hero__foot">
+          <p class="hero__lede" data-hero-in>
+            O solo mais jovem da Europa ainda está esfriando. Planejamos pequenas viagens por ele e mantemos algumas casas onde o mar, o gelo e a lava se encontram.
+          </p>
+          <a class="hero__scroll" href="#intro" data-hero-in>
+            <span>Rumo ao norte</span>
+            <svg viewBox="0 0 12 40" aria-hidden="true"><path d="M6 0v38M1 33l5 6 5-6" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+          </a>
+          <p class="hero__caption" data-hero-in>Reynisfjara, costa sul<br />63°24′N 19°02′O</p>
+        </div>
+      </section>
+
+      <!-- INTRODUCTION ──────────────────────────────────── -->
+      <section class="intro" id="intro" data-lat="64.40" data-place="Vatnajökull" data-theme="light">
+        <div class="intro__grid">
+          <p class="intro__statement" data-words>
+            A Islândia é um país onde o chão ainda se move. As geleiras cobrem um décimo do território, um vulcão entra em erupção a cada poucos anos e a luz muda tanto entre as estações que parecem dois lugares diferentes. A Northbound existe para levar você a essa terra sem pressa, com quem vive aqui, e trazer você de volta, toda noite, a um quarto aquecido com uma vista longa.
+          </p>
+
+          <figure class="intro__fig intro__fig--a" data-reveal>
+            <div class="frame" data-parallax="0.08">
+              <img alt="Uma fila de caminhantes atravessando uma geleira entre fendas de azul profundo" sizes="(min-width: 900px) 42vw, 90vw" loading="lazy" decoding="async" / src="https://images.unsplash.com/photo-1772547690284-5683e320e21d?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1772547690284-5683e320e21d?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1772547690284-5683e320e21d?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1772547690284-5683e320e21d?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1772547690284-5683e320e21d?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1772547690284-5683e320e21d?auto=format&fit=crop&w=2200&q=72 2200w">
+            </div>
+            <figcaption>Travessia a pé de Breiðamerkurjökull, fim de setembro.</figcaption>
+          </figure>
+
+          <figure class="intro__fig intro__fig--b" data-reveal>
+            <div class="frame" data-parallax="0.14">
+              <img alt="Água de degelo correndo entre rochas vulcânicas salpicadas de neve" sizes="(min-width: 900px) 24vw, 60vw" loading="lazy" decoding="async" / src="https://images.unsplash.com/photo-1712028301010-e316034a3519?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1712028301010-e316034a3519?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1712028301010-e316034a3519?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1712028301010-e316034a3519?auto=format&fit=crop&w=1200&q=72 1200w">
+            </div>
+            <figcaption>Água de degelo, Þórsmörk.</figcaption>
+          </figure>
+
+          <div class="intro__body">
+            <p>Somos uma equipe pequena de guias, motoristas e anfitriões, baseada entre Reykjavík e Höfn. Cada viagem é planejada em torno do clima, da estação e de quem vai viajar, por isso nenhuma é igual à outra.</p>
+            <a class="link" href="#atlas">Veja para onde vamos</a>
+          </div>
+
+          <div class="fieldchart">
+            <div class="chart" data-draw="chart"></div>
+            <div class="keyfacts">
+              <button type="button" class="fact" data-layer="ice" aria-pressed="false"><b><span data-count="11">11</span>%</b><span>do território sob gelo<small>Toque para ver as geleiras</small></span></button>
+              <button type="button" class="fact" data-layer="fire" aria-pressed="false"><b data-count="32">32</b><span>sistemas vulcânicos ativos<small>Toque para ver os principais</small></span></button>
+            </div>
+            <div class="suns" data-draw="suns"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ATLAS / DESTINATIONS ──────────────────────────── -->
+      <section class="atlas" id="atlas" data-lat="64.05" data-place="Costa sudeste" aria-labelledby="atlas-title">
+        <div class="atlas__head">
+          <h2 id="atlas-title" class="h2">O atlas</h2>
+          <p class="atlas__intro">Seis lugares aos quais voltamos todos os anos. Escolha um para vê-lo e descobrir onde fica no mapa.</p>
+        </div>
+
+        <div class="atlas__body">
+          <ol class="atlas__list" role="list">
+            <li><button type="button" class="place is-active" data-i="0" aria-pressed="true">
+              <span class="place__name">Jökulsárlón</span>
+              <span class="place__meta">Lagoa glacial <em>64°03′N 16°11′O</em></span>
+            </button></li>
+            <li><button type="button" class="place" data-i="1" aria-pressed="false">
+              <span class="place__name">Reynisdrangar</span>
+              <span class="place__meta">Agulhas de basalto em Vík <em>63°24′N 19°03′O</em></span>
+            </button></li>
+            <li><button type="button" class="place" data-i="2" aria-pressed="false">
+              <span class="place__name">Landmannalaugar</span>
+              <span class="place__meta">Planalto de riolito <em>63°59′N 19°03′O</em></span>
+            </button></li>
+            <li><button type="button" class="place" data-i="3" aria-pressed="false">
+              <span class="place__name">Vestrahorn</span>
+              <span class="place__meta">Península de Stokksnes <em>64°15′N 14°59′O</em></span>
+            </button></li>
+            <li><button type="button" class="place" data-i="4" aria-pressed="false">
+              <span class="place__name">Skógafoss</span>
+              <span class="place__meta">Queda de sessenta metros <em>63°32′N 19°31′O</em></span>
+            </button></li>
+            <li><button type="button" class="place" data-i="5" aria-pressed="false">
+              <span class="place__name">Breiðamerkursandur</span>
+              <span class="place__meta">Gelo sobre areia preta <em>64°02′N 16°11′O</em></span>
+            </button></li>
+          </ol>
+
+          <div class="atlas__stage">
+            <div class="atlas__frames" aria-live="polite">
+              <figure class="atlas__frame is-active is-first">
+                <img alt="Icebergs à deriva na lagoa Jökulsárlón, abaixo da língua de uma geleira" sizes="(min-width: 900px) 55vw, 100vw" loading="lazy" decoding="async" / src="https://images.unsplash.com/photo-1473654729523-203e25dfda10?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1473654729523-203e25dfda10?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1473654729523-203e25dfda10?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1473654729523-203e25dfda10?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1473654729523-203e25dfda10?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1473654729523-203e25dfda10?auto=format&fit=crop&w=2200&q=72 2200w">
+                <figcaption>Os icebergs se soltam de Breiðamerkurjökull e flutuam por anos antes de chegar ao mar.</figcaption>
+              </figure>
+              <figure class="atlas__frame">
+                <img alt="Uma agulha de basalto erguendo-se da areia preta e da arrebentação perto de Vík" sizes="(min-width: 900px) 55vw, 100vw" loading="lazy" decoding="async" / src="https://images.unsplash.com/photo-1531019136844-d1bdacc942b0?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1531019136844-d1bdacc942b0?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1531019136844-d1bdacc942b0?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1531019136844-d1bdacc942b0?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1531019136844-d1bdacc942b0?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1531019136844-d1bdacc942b0?auto=format&fit=crop&w=2200&q=72 2200w">
+                <figcaption>Colunas de basalto e a arrebentação mais forte da ilha. Só caminhamos ali com a maré baixa.</figcaption>
+              </figure>
+              <figure class="atlas__frame">
+                <img alt="Neve nas dobras de montanhas de riolito cor de ferrugem e ocre" sizes="(min-width: 900px) 55vw, 100vw" loading="lazy" decoding="async" / src="https://images.unsplash.com/photo-1501254667263-b4867b4f7482?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1501254667263-b4867b4f7482?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1501254667263-b4867b4f7482?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1501254667263-b4867b4f7482?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1501254667263-b4867b4f7482?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1501254667263-b4867b4f7482?auto=format&fit=crop&w=2200&q=72 2200w">
+                <figcaption>Montanhas ocre, ferrugem e verdes, acessíveis só no verão, por estradas de terra para veículos altos.</figcaption>
+              </figure>
+              <figure class="atlas__frame">
+                <img alt="A montanha Vestrahorn refletida na areia preta molhada ao entardecer" sizes="(min-width: 900px) 55vw, 100vw" loading="lazy" decoding="async" / src="https://images.unsplash.com/photo-1511300636408-a63a89df3482?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1511300636408-a63a89df3482?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1511300636408-a63a89df3482?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1511300636408-a63a89df3482?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1511300636408-a63a89df3482?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1511300636408-a63a89df3482?auto=format&fit=crop&w=2200&q=72 2200w">
+                <figcaption>Uma montanha refletida numa praia. Mais bonita na hora depois do pôr do sol.</figcaption>
+              </figure>
+              <figure class="atlas__frame">
+                <img alt="A cachoeira Skógafoss caindo entre margens cobertas de neve" sizes="(min-width: 900px) 55vw, 100vw" loading="lazy" decoding="async" / src="https://images.unsplash.com/photo-1518902757579-546804231804?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1518902757579-546804231804?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1518902757579-546804231804?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1518902757579-546804231804?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1518902757579-546804231804?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1518902757579-546804231804?auto=format&fit=crop&w=2200&q=72 2200w">
+                <figcaption>No inverno, os respingos congelam na grama e a trilha até o topo vira uma escalada.</figcaption>
+              </figure>
+              <figure class="atlas__frame">
+                <img alt="Um bloco de gelo glacial transparente sobre a areia preta enquanto a onda recua" sizes="(min-width: 900px) 55vw, 100vw" loading="lazy" decoding="async" / src="https://images.unsplash.com/photo-1668161287058-03496714771f?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1668161287058-03496714771f?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1668161287058-03496714771f?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1668161287058-03496714771f?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1668161287058-03496714771f?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1668161287058-03496714771f?auto=format&fit=crop&w=2200&q=72 2200w">
+                <figcaption>Gelo trazido de volta à praia pelas ondas, às vezes com mil anos de idade.</figcaption>
+              </figure>
+            </div>
+
+            <svg class="graticule" viewBox="0 0 560 220" role="img" aria-label="Posição do lugar escolhido numa grade de latitude e longitude da Islândia">
+              <g class="graticule__grid"></g>
+              <g class="graticule__dots"></g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPEDITIONS / EXPERIENCES ─────────────────────── -->
+      <section class="expeditions" id="expeditions" data-lat="64.60" data-place="Interior" aria-labelledby="exp-title">
+        <div class="expeditions__head">
+          <h2 id="exp-title" class="h2">Expedições</h2>
+          <p>Quatro maneiras de entrar na paisagem. Todas com guia local, em grupos de até seis pessoas, e combináveis com qualquer hospedagem.</p>
+        </div>
+
+        <div class="stack">
+          <article class="panel panel--1" data-lat="65.68" data-place="Norte da Islândia">
+            <figure class="panel__media"><img alt="Aurora verde em arco sobre uma cordilheira coberta de neve" sizes="100vw" loading="lazy" decoding="async" / src="https://images.unsplash.com/photo-1709113494976-914ebb8929a9?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1709113494976-914ebb8929a9?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1709113494976-914ebb8929a9?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1709113494976-914ebb8929a9?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1709113494976-914ebb8929a9?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1709113494976-914ebb8929a9?auto=format&fit=crop&w=2200&q=72 2200w"></figure>
+            <h3 class="panel__name">Auroras <em>boreais</em></h3>
+            <div class="panel__text">
+              <p class="panel__season">Setembro a março</p>
+              <p class="panel__desc">Três noites no norte, longe de qualquer cidade, seguindo a previsão em vez de um horário. Quando o céu abre, pegamos a estrada. Quando não abre, há sauna e um bom jantar.</p>
+              <dl class="panel__facts"><div><dt>Duração</dt><dd>4 dias</dd></div><div><dt>Base</dt><dd>Pousada Hrím</dd></div></dl>
+            </div>
+            <div class="tool tool--kp" data-draw="aurora"></div>
+          </article>
+
+          <article class="panel panel--2" data-lat="64.08" data-place="Vatnajökull">
+            <figure class="panel__media"><img alt="Uma pessoa dentro de uma caverna de gelo azul sob uma geleira" sizes="100vw" loading="lazy" decoding="async" / src="https://images.unsplash.com/photo-1474710820418-dd5406ee35d5?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1474710820418-dd5406ee35d5?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1474710820418-dd5406ee35d5?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1474710820418-dd5406ee35d5?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1474710820418-dd5406ee35d5?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1474710820418-dd5406ee35d5?auto=format&fit=crop&w=2200&q=72 2200w"></figure>
+            <h3 class="panel__name">Geleiras <em>por dentro</em></h3>
+            <div class="panel__text">
+              <p class="panel__season">Novembro a março</p>
+              <p class="panel__desc">Crampons, cordas e um glaciologista que percorre Vatnajökull há vinte invernos. As cavernas de gelo se formam de novo a cada ano e se fecham com o degelo.</p>
+              <dl class="panel__facts"><div><dt>Duração</dt><dd>2 dias</dd></div><div><dt>Nível</dt><dd>Moderado</dd></div></dl>
+            </div>
+            <div class="tool tool--route" data-draw="glacier"></div>
+          </article>
+
+          <article class="panel panel--3" data-lat="63.89" data-place="Reykjanes">
+            <figure class="panel__media"><img alt="Lava derretida escorrendo da erupção de Fagradalsfjall sobre rocha escura" sizes="100vw" loading="lazy" decoding="async" / src="https://images.unsplash.com/photo-1619266465172-02a857c3556d?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1619266465172-02a857c3556d?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1619266465172-02a857c3556d?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1619266465172-02a857c3556d?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1619266465172-02a857c3556d?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1619266465172-02a857c3556d?auto=format&fit=crop&w=2200&q=72 2200w"></figure>
+            <h3 class="panel__name">Vulcões <em>acordados</em></h3>
+            <div class="panel__text">
+              <p class="panel__season">O ano todo, se as condições permitirem</p>
+              <p class="panel__desc">A península de Reykjanes despertou depois de oitocentos anos. Caminhamos pelos campos de lava mais novos com um geólogo, e só até onde os mapas da defesa civil permitem.</p>
+              <dl class="panel__facts"><div><dt>Duração</dt><dd>1 dia</dd></div><div><dt>Nível</dt><dd>Fácil</dd></div></dl>
+            </div>
+            <div class="tool tool--time" data-draw="seismo"></div>
+          </article>
+
+          <article class="panel panel--4" data-lat="64.02" data-place="Hengill">
+            <figure class="panel__media"><img alt="Um rio geotermal fumegante atravessando um vale nevado" sizes="100vw" loading="lazy" decoding="async" / src="https://images.unsplash.com/photo-1451300624185-5edfaba77345?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1451300624185-5edfaba77345?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1451300624185-5edfaba77345?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1451300624185-5edfaba77345?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1451300624185-5edfaba77345?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1451300624185-5edfaba77345?auto=format&fit=crop&w=2200&q=72 2200w"></figure>
+            <h3 class="panel__name">Águas <em>termais</em></h3>
+            <div class="panel__text">
+              <p class="panel__season">O ano todo</p>
+              <p class="panel__desc">Uma trilha pelo vale de Hengill para se banhar num rio quente e, depois, dois dias lentos na Casa de Banhos Lón, sem nada na agenda além da piscina e da maré.</p>
+              <dl class="panel__facts"><div><dt>Duração</dt><dd>3 dias</dd></div><div><dt>Base</dt><dd>Casa de Banhos Lón</dd></div></dl>
+            </div>
+            <div class="tool tool--temp" data-draw="gauge"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SHELTERS / ARCHITECTURE ───────────────────────── -->
+      <section class="shelters" id="shelters" data-lat="65.10" data-place="Fiordes do Leste" data-theme="light" aria-labelledby="shelters-title">
+        <div class="shelters__head">
+          <h2 id="shelters-title" class="h2">Refúgios</h2>
+          <p>Três casas, cada uma construída para um pedaço de terra. Paredes grossas, telhados baixos e janelas só onde a vista compensa o calor que se perde.</p>
+        </div>
+
+        <article class="house house--a">
+          <figure class="house__main" data-reveal>
+            <div class="frame" data-parallax="0.1"><img alt="Uma casa baixa de madeira preta, sozinha numa planície de grama perto de Vík" sizes="(min-width: 900px) 62vw, 100vw" loading="lazy" decoding="async" / src="https://images.unsplash.com/photo-1790302798119-49a36639e529?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1790302798119-49a36639e529?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1790302798119-49a36639e529?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1790302798119-49a36639e529?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1790302798119-49a36639e529?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1790302798119-49a36639e529?auto=format&fit=crop&w=2200&q=72 2200w"></div>
+          </figure>
+          <figure class="house__detail" data-reveal>
+            <div class="frame" data-parallax="0.18"><img alt="Um deck de madeira visto através de uma parede de vidro deslizante" sizes="(min-width: 900px) 24vw, 55vw" loading="lazy" decoding="async" / src="https://images.unsplash.com/photo-1723992742518-5fc647dc8a1f?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1723992742518-5fc647dc8a1f?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1723992742518-5fc647dc8a1f?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1723992742518-5fc647dc8a1f?auto=format&fit=crop&w=1200&q=72 1200w"></div>
+          </figure>
+          <div class="house__text">
+            <h3 class="h3">Casa Svartsandur</h3>
+            <p>Lariço carbonizado, telhado de aço e uma única janela longa voltada para as agulhas de basalto. Construída baixa, encaixada na duna, para que o vento passe por cima e não através dela.</p>
+            <dl class="spec">
+              <div><dt>Onde</dt><dd>A leste de Vík, costa sul</dd></div>
+              <div><dt>Quartos</dt><dd>4 quartos, até 8 hóspedes</dd></div>
+              <div><dt>Materiais</dt><dd>Lariço carbonizado, basalto, aço</dd></div>
+              <div><dt>Posição</dt><dd>63°25′N 18°55′O</dd></div>
+            </dl>
+          </div>
+          <figure class="house__section" data-reveal data-draw="house-a">
+            <figcaption>Corte: o telhado baixo deixa o vento passar por cima.</figcaption>
+          </figure>
+        </article>
+
+        <article class="house house--b">
+          <figure class="house__main" data-reveal>
+            <div class="frame" data-parallax="0.1"><img alt="Uma pousada branca em balanço, elevada sobre colunas finas acima de um campo de lava coberto de musgo" sizes="(min-width: 900px) 58vw, 100vw" loading="lazy" decoding="async" / src="https://images.unsplash.com/photo-1520541248302-b54e6968e221?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1520541248302-b54e6968e221?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1520541248302-b54e6968e221?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1520541248302-b54e6968e221?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1520541248302-b54e6968e221?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1520541248302-b54e6968e221?auto=format&fit=crop&w=2200&q=72 2200w"></div>
+          </figure>
+          <figure class="house__detail" data-reveal>
+            <div class="frame" data-parallax="0.18"><img alt="Uma sala de estar silenciosa com janela do chão ao teto sobre a água azul" sizes="(min-width: 900px) 26vw, 55vw" loading="lazy" decoding="async" / src="https://images.unsplash.com/photo-1741660419957-2cb7baa19e3f?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1741660419957-2cb7baa19e3f?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1741660419957-2cb7baa19e3f?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1741660419957-2cb7baa19e3f?auto=format&fit=crop&w=1200&q=72 1200w"></div>
+          </figure>
+          <div class="house__text">
+            <h3 class="h3">Pousada Hrím</h3>
+            <p>Erguida sobre colunas acima de um campo de lava, para que o musgo embaixo continue intacto. Doze suítes, uma mesa comprida e um terraço na cobertura para ver a aurora.</p>
+            <dl class="spec">
+              <div><dt>Onde</dt><dd>Mývatn, norte da Islândia</dd></div>
+              <div><dt>Quartos</dt><dd>12 suítes</dd></div>
+              <div><dt>Materiais</dt><dd>Concreto branco, vidro, carvalho</dd></div>
+              <div><dt>Posição</dt><dd>65°36′N 16°58′O</dd></div>
+            </dl>
+          </div>
+          <figure class="house__section" data-reveal data-draw="house-b">
+            <figcaption>Corte: a casa apoiada em colunas, sem tocar o musgo.</figcaption>
+          </figure>
+        </article>
+
+        <article class="house house--c">
+          <figure class="house__main" data-reveal>
+            <div class="frame" data-parallax="0.1"><img alt="Uma piscina de borda infinita alinhada com uma cordilheira distante" sizes="(min-width: 900px) 62vw, 100vw" loading="lazy" decoding="async" / src="https://images.unsplash.com/photo-1686178705874-deff1a41160c?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1686178705874-deff1a41160c?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1686178705874-deff1a41160c?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1686178705874-deff1a41160c?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1686178705874-deff1a41160c?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1686178705874-deff1a41160c?auto=format&fit=crop&w=2200&q=72 2200w"></div>
+          </figure>
+          <figure class="house__detail" data-reveal>
+            <div class="frame" data-parallax="0.18"><img alt="Uma pessoa diante de uma janela alta, olhando uma paisagem cinzenta" sizes="(min-width: 900px) 24vw, 55vw" loading="lazy" decoding="async" / src="https://images.unsplash.com/photo-1660924568518-657fb95ac2d2?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1660924568518-657fb95ac2d2?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1660924568518-657fb95ac2d2?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1660924568518-657fb95ac2d2?auto=format&fit=crop&w=1200&q=72 1200w"></div>
+          </figure>
+          <div class="house__text">
+            <h3 class="h3">Casa de Banhos Lón</h3>
+            <p>Seis suítes em volta de uma piscina alimentada por uma fonte a 38 °C. A borda da água se alinha com as montanhas e, na neblina, a piscina parece continuar céu adentro.</p>
+            <dl class="spec">
+              <div><dt>Onde</dt><dd>Lagoa de Lón, sudeste</dd></div>
+              <div><dt>Quartos</dt><dd>6 suítes, até 12 hóspedes</dd></div>
+              <div><dt>Materiais</dt><dd>Concreto aparente, cedro</dd></div>
+              <div><dt>Posição</dt><dd>64°24′N 14°58′O</dd></div>
+            </dl>
+          </div>
+          <figure class="house__section" data-reveal data-draw="house-c">
+            <figcaption>Corte: a piscina termina onde começam as montanhas.</figcaption>
+          </figure>
+        </article>
+        <p class="shelters__note">As casas e seus nomes foram criados para este site.</p>
+      </section>
+
+      <!-- LIGHT ─────────────────────────────────────────── -->
+      <section class="light" id="light" data-lat="65.70" data-place="De Reykjavík a Akureyri" aria-labelledby="light-title">
+        <figure class="light__media">
+          <img class="light__img light__img--winter" alt="Aurora sobre uma montanha nevada, refletida em água parada" sizes="100vw" loading="lazy" decoding="async" / src="https://images.unsplash.com/photo-1488415032361-b7e238421f1b?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1488415032361-b7e238421f1b?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1488415032361-b7e238421f1b?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1488415032361-b7e238421f1b?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1488415032361-b7e238421f1b?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1488415032361-b7e238421f1b?auto=format&fit=crop&w=2200&q=72 2200w">
+          <img class="light__img light__img--summer" alt="Uma cachoeira caindo num poço sob a luz dourada e baixa do fim de tarde" sizes="100vw" loading="lazy" decoding="async" / src="https://images.unsplash.com/photo-1501908734255-16579c18c25f?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1501908734255-16579c18c25f?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1501908734255-16579c18c25f?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1501908734255-16579c18c25f?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1501908734255-16579c18c25f?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1501908734255-16579c18c25f?auto=format&fit=crop&w=2200&q=72 2200w">
+        </figure>
+        <div class="light__shade" aria-hidden="true"></div>
+
+        <div class="light__content">
+          <header class="light__head">
+            <h2 id="light-title" class="h2">Escolha a sua luz</h2>
+            <p class="light__intro">O mês da viagem decide quase tudo. Escolha um no gráfico e veja a que horas o sol nasce e se põe.</p>
+          </header>
+
+          <div class="light__panel">
+            <div class="light__readout" aria-live="polite">
+              <p class="light__month">Dezembro</p>
+              <p class="light__hours"><span class="light__num">4,3</span><span class="light__unit">horas de sol</span></p>
+              <dl class="light__times">
+                <div><dt>Nasce</dt><dd data-time="rise">11h15</dd></div>
+                <div><dt>Se põe</dt><dd data-time="set">15h33</dd></div>
+              </dl>
+              <p class="light__note">Hora azul ao meio-dia, noites longas para a aurora e estradas que pedem um motorista cuidadoso.</p>
+            </div>
+
+            <div class="yearchart">
+              <p class="yearchart__how">Cada mês é uma coluna, e de cima para baixo passam as 24 horas do dia. <strong>Quanto mais alto o amarelo, mais horas de sol.</strong></p>
+              <div class="yearchart__plot">
+                <div class="yearchart__hours" aria-hidden="true"><span style="--h:0">meia-noite</span><span style="--h:6">6h</span><span style="--h:12">meio-dia</span><span style="--h:18">18h</span><span style="--h:24">meia-noite</span></div>
+                <div class="yearchart__area">
+                  <svg viewBox="0 0 1200 240" preserveAspectRatio="none" role="img" aria-label="Gráfico do ano em Reykjavík: a faixa de luz é estreita em dezembro e ocupa quase o dia inteiro em junho."></svg>
+                  <div class="yearchart__cursor" aria-hidden="true"><i class="yearchart__dot yearchart__dot--rise"></i><i class="yearchart__dot yearchart__dot--set"></i><span class="yearchart__tag yearchart__tag--rise">nasce <b data-time="rise">11h19</b></span><span class="yearchart__tag yearchart__tag--set">se põe <b data-time="set">15h29</b></span></div>
+                </div>
+              </div>
+              <fieldset class="yearchart__months">
+                <legend class="sr-only">Mês da viagem</legend>
+                <label><input type="radio" name="light-month" value="0" /><span>Jan</span></label>
+                <label><input type="radio" name="light-month" value="1" /><span>Fev</span></label>
+                <label><input type="radio" name="light-month" value="2" /><span>Mar</span></label>
+                <label><input type="radio" name="light-month" value="3" /><span>Abr</span></label>
+                <label><input type="radio" name="light-month" value="4" /><span>Mai</span></label>
+                <label><input type="radio" name="light-month" value="5" /><span>Jun</span></label>
+                <label><input type="radio" name="light-month" value="6" /><span>Jul</span></label>
+                <label><input type="radio" name="light-month" value="7" /><span>Ago</span></label>
+                <label><input type="radio" name="light-month" value="8" /><span>Set</span></label>
+                <label><input type="radio" name="light-month" value="9" /><span>Out</span></label>
+                <label><input type="radio" name="light-month" value="10" /><span>Nov</span></label>
+                <label><input type="radio" name="light-month" value="11" checked /><span>Dez</span></label>
+              </fieldset>
+              <ul class="yearchart__legend">
+                <li class="is-day">Sol no céu</li><li class="is-dusk">Claro, mas sem sol</li><li class="is-night">Escuro</li>
+              </ul>
+            </div>
+          </div>
+          <p class="light__source">Reykjavík, dia 15 de cada mês. Horários aproximados.</p>
+        </div>
+      </section>
+
+      <!-- FINAL ─────────────────────────────────────────── -->
+      <section class="final" id="enquire" data-lat="66.55" data-place="Círculo Polar Ártico" aria-labelledby="final-title">
+        <figure class="final__media">
+          <div class="frame" data-parallax="0.12"><img alt="Uma estrada vazia seguindo em direção a uma falésia e a um horizonte rosado de fim de tarde" sizes="100vw" loading="lazy" decoding="async" / src="https://images.unsplash.com/photo-1503104538136-7491acef4d5d?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1503104538136-7491acef4d5d?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1503104538136-7491acef4d5d?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1503104538136-7491acef4d5d?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1503104538136-7491acef4d5d?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1503104538136-7491acef4d5d?auto=format&fit=crop&w=2200&q=72 2200w"></div>
+        </figure>
+        <div class="final__shade" aria-hidden="true"></div>
+
+        <div class="final__inner">
+          <p class="final__lat">66°33′N, onde o Círculo Polar Ártico cruza a ilha de Grímsey</p>
+          <h2 id="final-title" class="final__title">A estrada continua rumo ao norte.</h2>
+
+          <form class="enquire" novalidate>
+            <div class="ticket__main">
+            <p class="enquire__lede">Conte quando gostaria de vir e o que espera ver. Em até dois dias, alguém da nossa equipe responde com uma primeira ideia de roteiro.</p>
+            <div class="enquire__row">
+              <label class="field"><span>Seu nome</span><input name="name" autocomplete="name" required /></label>
+              <label class="field"><span>E-mail</span><input name="email" type="email" autocomplete="email" required /></label>
+            </div>
+            <div class="enquire__row">
+              <label class="field"><span>Mês da viagem</span>
+                <select name="month">
+                  <option>Ainda não sei</option><option>Janeiro</option><option>Fevereiro</option><option>Março</option><option>Abril</option><option>Maio</option><option>Junho</option><option>Julho</option><option>Agosto</option><option>Setembro</option><option>Outubro</option><option>Novembro</option><option>Dezembro</option>
+                </select>
+              </label>
+              <label class="field"><span>Viajantes</span>
+                <select name="party"><option>1</option><option selected>2</option><option>3–4</option><option>5–8</option><option>Mais de 8</option></select>
+              </label>
+            </div>
+            <button class="button" type="submit">Enviar pedido</button>
+            <p class="enquire__status" role="status" aria-live="polite"></p>
+            </div>
+            <div class="ticket__stub" aria-live="polite">
+              <p>Mês<b data-stub="month">A definir</b></p>
+              <p>Luz por dia<b data-stub="light">4 a 21 h</b></p>
+              <p>Aurora<b data-stub="aurora">Set a mar</b></p>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="footer__word" aria-hidden="true">Northbound</p>
+      <div class="footer__cols">
+        <p>A Northbound é um estúdio de viagens fictício, criado como projeto conceitual.<br />Fotografias do Unsplash.</p>
+        <nav aria-label="Rodapé">
+          <a href="#atlas">Atlas</a><a href="#expeditions">Expedições</a><a href="#shelters">Refúgios</a><a href="#light">Luz</a>
+        </nav>
+        <p>Reykjavík, 64°08′N 21°56′O<br />Höfn, 64°15′N 15°12′O</p>
+      </div>
+    </footer>
+
+  </body>
+</html>
