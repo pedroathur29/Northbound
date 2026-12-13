@@ -117,43 +117,6 @@
 .js .panel:not(.is-in) .draw { stroke-dashoffset: 1; }
 
 /* ── house drawing sheets ─────────────────────────────── */
-.house__section { grid-row: 3; margin-top: clamp(1rem, 3vw, 2.5rem); color: var(--ice); }
-.house--a .house__section { grid-column: 1 / -1; }
-.house--b .house__section, .house--c .house__section { grid-column: 1 / -1; }
-.house__section figcaption { color: #4d5351; font-family: var(--serif); font-style: italic; font-size: var(--t-lg); max-width: none; }
-.sheet { background: var(--basalt); padding: clamp(6px, 1vw, 14px); }
-.sheet svg { display: block; width: 100%; height: auto; max-height: 78vh; border: 1px solid rgb(232 235 231 / 0.3); }
-.sheet .grid { stroke: rgb(232 235 231 / 0.055); }
-.sheet text { fill: var(--ice); font-family: var(--serif); font-style: italic; font-size: 14px; }
-.sheet .small { font-family: var(--sans); font-style: normal; font-size: 10px; fill: #aab1ae; }
-.sheet .titleblock path { fill: var(--basalt); stroke: rgb(232 235 231 / 0.5); }
-.sheet .titleblock text:first-of-type { font-size: 19px; font-style: normal; }
-.sheet .ln { fill: none; stroke: var(--ice); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
-.sheet .cut { stroke-width: 4; }
-.sheet .ground { stroke: var(--tephra); stroke-width: 2.5; }
-.sheet .far { stroke: #7d8886; }
-.sheet .accent { stroke: #f0a35e; stroke-width: 2.5; }
-.sheet .hatch { stroke: rgb(181 164 135 / 0.35); }
-.sheet .room { fill: #2b3133; }
-.sheet .void { fill: rgb(240 195 122 / 0.16); }
-.sheet .glass { fill: rgb(126 196 222 / 0.35); stroke: #9fd3e6; }
-.sheet .clad, .sheet .furn, .sheet .moss, .sheet .lead path, .sheet .dim path { fill: none; stroke: var(--ice); stroke-width: 1; }
-.sheet .moss { stroke: var(--moss); stroke-width: 1.5; }
-.sheet .lead path { stroke: rgb(232 235 231 / 0.55); }
-.sheet .lead circle { fill: #f0a35e; }
-.sheet .dim path { stroke: var(--tephra); }
-.sheet .dim text { fill: var(--tephra); }
-.sheet .wind { fill: none; stroke: #9fd3e6; stroke-width: 1.4; stroke-dasharray: 8 7; }
-.sheet .aur { fill: none; stroke: #8fe3b0; stroke-width: 2; opacity: 0.8; }
-.sheet .water { fill: rgb(95 165 200 / 0.45); }
-.sheet .water-fall, .sheet .ripple { fill: none; stroke: #bfe4f2; stroke-width: 1.2; }
-.sheet .mount { fill: rgb(125 136 134 / 0.18); }
-.sheet .steam-d { fill: none; stroke: rgb(232 235 231 / 0.45); stroke-width: 1.3; }
-.sheet .sight { fill: none; stroke: #f0a35e; stroke-width: 1; stroke-dasharray: 3 5; }
-.js .house__section .ln { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s var(--ease-in-out); }
-.js .house__section.is-in .ln { stroke-dashoffset: 0; }
-.js .house__section .lead, .js .house__section .dim, .js .house__section .wind, .js .house__section .aur { transition: opacity 0.9s 1.4s; }
-.js .house__section:not(.is-in) .lead, .js .house__section:not(.is-in) .dim, .js .house__section:not(.is-in) .wind, .js .house__section:not(.is-in) .aur { opacity: 0; }
 
 /* ── atlas: images stack, newest on top ───────────────── */
 .atlas__frame { z-index: 0; }
@@ -185,9 +148,6 @@
   .chart .big { font-size: 44px; }
   .chart .volcano path { transform: scale(1.7); }
   .enquire, .final__title { grid-column: 1 / -1; }
-  .sheet .titleblock, .sheet .lead, .sheet text:not(.dim text) { display: none; }
-  .sheet .dim text { font-size: 20px; }
-  .house .house__section { grid-column: 1 / -1; grid-row: auto; }
   .plate canvas { height: 108px; object-fit: cover; object-position: bottom; }
   .plate__read b { font-size: var(--t-xl); }
   .plate__read em { font-size: var(--t-sm); }

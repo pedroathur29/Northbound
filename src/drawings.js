@@ -249,98 +249,6 @@ function gauge() {
     </svg>`;
 }
 
-/* ── houses: architectural sections on a drawing sheet ─── */
-function sheet(id, title, coords, label, body) {
-  let grid = '';
-  for (let x = 40; x < 800; x += 40) grid += `<line class="grid" x1="${x}" x2="${x}" y1="0" y2="360"/>`;
-  for (let y = 40; y < 360; y += 40) grid += `<line class="grid" x1="0" x2="800" y1="${y}" y2="${y}"/>`;
-  return `<div class="sheet"><svg viewBox="0 0 800 360" role="img" aria-label="${label}">
-    <defs><pattern id="earth-${id}" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" class="hatch"/></pattern></defs>
-    ${grid}${body.replaceAll('EARTH', `url(#earth-${id})`)}
-    <g class="titleblock"><path d="M548 14H786V66H548Z M548 42H786"/><text x="558" y="33">${title}</text><text class="small" x="558" y="59">corte A-A, ${coords}</text></g>
-  </svg></div>`;
-}
-const L = (d, c = '') => `<path class="ln ${c}" pathLength="1" d="${d}"/>`;
-const P = (d, c) => `<path class="${c}" d="${d}"/>`;
-const E = (d) => `<path class="earth" fill="EARTH" d="${d}"/>`;
-const T = (x, y, t, c = 'label', a = 'start') => `<text class="${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
-const who = (x, y) => `<g class="person" transform="translate(${x} ${y}) scale(1.5)"><circle cy="-22" r="3.2"/><path d="M0 -18V-8L-3 0M0 -8L3 0M-5 -12L0 -16L5 -12"/></g>`;
-const dim = (x1, x2, y, t) => `<g class="dim"><path d="M${x1} ${y}H${x2}M${x1} ${y - 7}V${y + 7}M${x2} ${y - 7}V${y + 7}"/><text x="${(x1 + x2) / 2}" y="${y - 6}" text-anchor="middle">${t}</text></g>`;
-const lead = (x1, y1, x2, y2, t, a = 'start') => `<g class="lead"><circle cx="${x1}" cy="${y1}" r="2.5"/><path d="M${x1} ${y1}L${x2} ${y2}"/>${T(x2 + (a === 'end' ? -5 : 5), y2 + 4, t, 'label', a)}</g>`;
-
-function houses() {
-  const el = (k) => $(`[data-draw="house-${k}"]`);
-  const clad = (x0, x1, y0, y1, step) => { let d = ''; for (let x = x0; x < x1; x += step) d += `M${x} ${y0}V${y1}`; return P(d, 'clad'); };
-
-  // Svartsandur: a low gable tucked behind a dune
-  const gA = 'M0 280 C80 278 140 220 220 216 C268 214 280 262 320 262 L520 262 C570 262 610 248 680 262 C730 272 770 270 800 270';
-  el('a').insertAdjacentHTML('afterbegin', sheet('a', 'Casa Svartsandur', '63°25′N',
-    'Corte da Casa Svartsandur: casa baixa de duas águas encaixada atrás de uma duna, com o vento passando por cima.',
-    E(`${gA} L800 360 L0 360 Z`) + L(gA, 'ground')
-    + P('M340 262 V178 L440 112 L540 178 V262 Z', 'room')
-    + clad(348, 540, 190, 262, 9).replace('class="clad"', 'class="clad" opacity="0.35"')
-    + P('M354 262 V190 H526 V262 Z', 'void')
-    + L('M340 262 V178 L440 112 L540 178 V262', 'cut') + L('M326 188 L440 112 L554 188', 'cut')
-    + L('M354 224 H526 M440 224 V190') + P('M364 224v-12h34v12 M372 212v-6h16v6', 'furn') + P('M466 250h40 M474 250v12 M498 250v12', 'furn')
-    + P('M516 196 h22 v40 h-22 z', 'glass')
-    + who(420, 262) + who(452, 224)
-    + P('M24 190 C120 190 190 168 280 130 C350 100 420 82 480 86 C570 92 630 140 730 160 M712 148 L732 161 L708 168', 'wind')
-    + P('M24 214 C110 214 160 200 220 178 M40 166 C140 164 210 136 290 106', 'wind')
-    + L('M640 262 l8 -70 14 -6 10 76 M690 266 l6 -110 16 8 8 100 M736 268 l10 -48 14 2 6 46', 'far')
-    + T(26, 156, 'vento do sul') + lead(382, 150, 300, 70, 'telhado a 34°, o vento desliza', 'end')
-    + lead(530, 214, 596, 204, 'janela para o mar') + T(700, 298, 'Reynisdrangar', 'label', 'middle') + T(150, 320, 'duna de areia preta', 'label', 'middle')
-    + dim(340, 540, 306, '14 m')));
-
-  // Hrím: a long bar on columns over lava
-  const r = rnd(5);
-  let lava = 'M0 292';
-  for (let x = 25; x <= 800; x += 25) lava += `L${x} ${f(276 + r() * 34)}`;
-  const moss = Array.from({ length: 34 }, () => { const x = 20 + r() * 760; return `M${f(x)} ${f(304 + r() * 14)}q3 -9 6 0q3 -7 6 0`; }).join('');
-  const feet = [[214, 204, 298], [262, 276, 286], [340, 328, 302], [410, 420, 292], [478, 466, 300], [548, 562, 288], [604, 596, 296]];
-  el('b').insertAdjacentHTML('afterbegin', sheet('b', 'Pousada Hrím', '65°36′N',
-    'Corte da Pousada Hrím: bloco comprido elevado sobre colunas acima de um campo de lava, com terraço na cobertura.',
-    E(`${lava} L800 360 L0 360 Z`) + L(lava, 'ground') + P(moss, 'moss')
-    + feet.map(([a, b, y]) => L(`M${a} 196 L${b} ${y}`, 'cut') + P(`M${b - 9} ${y}h18`, 'clad')).join('')
-    + P('M180 196 V128 H640 V196 Z', 'room') + P('M190 188 V136 H630 V188 Z', 'void')
-    + L('M180 196 V128 H640 V196 Z', 'cut') + L('M180 128 L140 112 V206 L180 196') + P('M146 120 L178 133 V191 L146 199 Z', 'glass')
-    + Array.from({ length: 9 }, (_, i) => L(`M${236 + i * 44} 136 V188`)).join('')
-    + Array.from({ length: 8 }, (_, i) => P(`M${244 + i * 44} 188v-9h26v9`, 'furn')).join('')
-    + L('M330 128 V108 H560 V128', '') + P('M340 108v-6M370 108v-6M400 108v-6M430 108v-6M460 108v-6M490 108v-6M520 108v-6M550 108v-6M330 102H560', 'furn')
-    + who(392, 128) + who(420, 128) + who(204, 188) + who(128, 290)
-    + P('M20 70 C90 30 130 96 200 50 S300 70 340 40 M30 92 C100 56 150 112 220 72 S310 88 360 62', 'aur')
-    + T(40, 34, 'aurora') + lead(520, 106, 590, 92, 'terraço na cobertura') + lead(150, 130, 100, 150, 'suíte em balanço', 'end')
-    + lead(548, 244, 652, 236, 'pilares finos') + T(400, 340, 'campo de lava e musgo intactos', 'label', 'middle')
-    + dim(140, 640, 232, '48 m')));
-
-  // Lón: pool edge at eye level with the mountains
-  const range = 'M440 190 L500 172 L546 126 L576 148 L622 96 L676 160 L716 138 L760 186 L800 180';
-  el('c').insertAdjacentHTML('afterbegin', sheet('c', 'Banhos Lón', '64°24′N',
-    'Corte da Casa de Banhos Lón: piscina aquecida cuja borda se alinha com o horizonte das montanhas.',
-    E('M0 190 H70 V268 C90 320 400 320 450 250 V190 H800 V360 H0 Z')
-    + P(`${range} V190 H440 Z`, 'mount') + L(range, 'far')
-    + P('M90 190 H450 V222 C450 250 420 262 390 262 H150 C110 262 90 245 90 222 Z', 'water')
-    + L('M0 190 H90 V222 C90 245 110 262 150 262 H390 C420 262 450 250 450 222 V190', 'cut') + P('M450 190 v40 l14 14', 'water-fall')
-    + P('M120 206h50M200 218h70M310 208h60M160 236h40M280 240h80', 'ripple')
-    + P('M100 190 V100 H300 V190 Z', 'room') + clad(108, 300, 108, 190, 12).replace('class="clad"', 'class="clad" opacity="0.3"')
-    + L('M100 190 V100 H300 V190', 'cut') + L('M84 100 H336', 'cut') + P('M112 120h70v70h-70z M200 120h86v70h-86z', 'glass')
-    + who(246, 190) + who(346, 218) + who(64, 190)
-    + P('M330 180c-10 -12 10 -18 0 -32s10 -20 2 -32M370 182c-10 -12 10 -18 0 -32M410 180c-10 -12 10 -18 0 -32s10 -20 2 -32', 'steam-d')
-    + P('M180 190 H800', 'sight')
-    + L('M270 320 V268 M258 280 L270 268 L282 280', 'accent')
-    + T(288, 302, 'fonte geotermal, 38 °C') + lead(450, 190, 508, 236, 'borda infinita') + lead(140, 100, 116, 64, 'cedro e concreto')
-    + T(650, 82, 'montanhas', 'label', 'middle') + T(794, 210, 'linha do olhar', 'label', 'end')
-    + dim(90, 450, 338, '18 m')));
-}
-
-/* on phones each sheet is reframed on the building itself */
-function frameSheets() {
-  const crops = { a: '210 60 440 280', b: '90 60 600 290', c: '50 60 440 300' };
-  const small = matchMedia('(max-width: 899px)');
-  const apply = () => Object.entries(crops).forEach(([k, box]) => $(`[data-draw="house-${k}"] svg`)?.setAttribute('viewBox', small.matches ? box : '0 0 800 360'));
-  small.addEventListener('change', apply);
-  apply();
-}
-
 export function drawings({ reduce }) {
   chart();
   sunCompare();
@@ -348,6 +256,4 @@ export function drawings({ reduce }) {
   glacier();
   seismo();
   gauge();
-  houses();
-  frameSheets();
 }

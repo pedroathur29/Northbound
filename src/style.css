@@ -432,6 +432,9 @@ figcaption { font-size: var(--t-xs); line-height: 1.4; color: var(--mineral); ma
 .house { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 2rem; margin-bottom: clamp(6rem, 12vw, 11rem); }
 .house__main .frame { aspect-ratio: 3 / 2; height: auto; }
 .house__detail .frame { aspect-ratio: 4 / 5; height: auto; }
+.house__wide { grid-column: 3 / span 8; grid-row: 3; margin-top: clamp(1rem, 3vw, 2.5rem); }
+.house__wide .frame { aspect-ratio: 16 / 7; height: auto; }
+.house__wide figcaption { max-width: none; margin-top: 0.75rem; color: #4d5351; font-family: var(--serif); font-style: italic; font-size: var(--t-lg); }
 .house__text .h3 { margin-bottom: 1.25rem; }
 .house__text > p { margin: 0 0 2rem; line-height: 1.65; max-width: 40ch; }
 
@@ -456,6 +459,8 @@ figcaption { font-size: var(--t-xs); line-height: 1.4; color: var(--mineral); ma
 @media (max-width: 899px) {
   .shelters__head .h2, .shelters__head p { grid-column: 1 / -1; }
   .house .house__main { grid-column: 1 / -1 !important; grid-row: auto !important; }
+  .house .house__wide { grid-column: 1 / -1; grid-row: auto; }
+  .house__wide .frame { aspect-ratio: 4 / 3; }
   .house .house__detail { grid-column: 6 / -1 !important; grid-row: auto !important; margin-top: -22% !important; }
   .house .house__text { grid-column: 1 / -1 !important; grid-row: auto !important; }
   .house--b .house__detail { grid-column: 1 / span 7 !important; }
