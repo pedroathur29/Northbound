@@ -1,0 +1,186 @@
+/* ── legibility over photography ──────────────────────── */
+.hero__shade {
+  background:
+    linear-gradient(180deg, rgb(12 14 16 / 0.72) 0%, rgb(12 14 16 / 0) 24%),
+    linear-gradient(90deg, rgb(12 14 16 / 0.78) 0%, rgb(12 14 16 / 0.5) 34%, rgb(12 14 16 / 0) 68%),
+    linear-gradient(0deg, rgb(12 14 16 / 0.86) 0%, rgb(12 14 16 / 0.35) 45%, rgb(12 14 16 / 0.12) 100%);
+}
+.hero__kicker, .hero__lede, .hero__caption { color: #fff; text-shadow: 0 1px 14px rgb(12 14 16 / 0.7); }
+.hero__lede { font-size: var(--t-md); }
+.hero__title { text-shadow: 0 2px 30px rgb(12 14 16 / 0.45); }
+.final__shade { background: linear-gradient(0deg, rgb(12 14 16 / 0.94) 0%, rgb(12 14 16 / 0.7) 45%, rgb(12 14 16 / 0.3) 100%), linear-gradient(90deg, rgb(12 14 16 / 0.6), rgb(12 14 16 / 0) 60%); }
+
+/* ── field chart (introduction) ───────────────────────── */
+.fieldchart { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 3rem; border-top: 1px solid rgb(21 24 26 / 0.18); padding-top: 3rem; }
+.chart { grid-column: 1 / span 8; }
+.chart svg, .suns svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text, .suns text { font-family: var(--serif); font-style: italic; fill: var(--basalt); }
+.chart text { font-size: 17px; paint-order: stroke; stroke: var(--ice); stroke-width: 4px; stroke-linejoin: round; }
+.chart .small, .suns .small { font-family: var(--sans); font-style: normal; font-size: 12px; fill: #5d6361; }
+.chart .big { font-size: 30px; fill: #1f4a60; }
+.chart .grid { stroke: rgb(21 24 26 / 0.12); stroke-width: 1; }
+.chart .arctic { stroke: #9a5f3c; stroke-width: 1.5; stroke-dasharray: 10 7; }
+.chart .land { fill: #d9d5c8; stroke: var(--basalt); stroke-width: 1.3; stroke-linejoin: round; }
+.chart .waterline { fill: none; stroke: #4f7d93; stroke-width: 0.8; }
+.chart .ice { fill: url(#icehatch); stroke: #2f6a86; stroke-width: 1.2; }
+.chart .ice-bg { fill: #eef6f8; }
+.chart .ice-line { stroke: #6fa3ba; stroke-width: 1.6; }
+.chart .volcano circle { fill: #c4552d; opacity: 0; transition: opacity 0.4s; }
+.chart .volcano path { fill: var(--basalt); transition: fill 0.4s; }
+.chart .volcano > g { transition: transform 0.5s var(--ease) var(--d); }
+.chart .town circle { fill: var(--ice); stroke: var(--basalt); stroke-width: 2.5; }
+.chart .rose circle { fill: none; stroke: var(--basalt); stroke-width: 0.8; }
+.chart .rose path { fill: var(--basalt); }
+.chart .scale path { stroke: var(--basalt); stroke-width: 1.5; fill: none; }
+.chart .layer-ice, .chart .layer-fire, .chart .town { transition: opacity 0.4s; }
+.chart[data-focus='ice'] .layer-fire, .chart[data-focus='fire'] .layer-ice, .chart[data-focus]:not([data-focus='']) .town { opacity: 0.18; }
+.chart[data-focus='fire'] .volcano circle { opacity: 0.28; }
+.chart[data-focus='fire'] .volcano path { fill: #b23f1c; }
+.chart[data-focus='fire'] .volcano > g { transform: scale(1.35); }
+
+.keyfacts { grid-column: 9 / -1; display: grid; align-content: center; }
+.fact { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1.25rem; align-items: center; text-align: left; background: none; border: 0; border-bottom: 1px solid rgb(21 24 26 / 0.18); padding: 1.5rem 0; color: var(--basalt); cursor: pointer; }
+.fact b { font-family: var(--serif); font-weight: 300; font-size: var(--t-2xl); line-height: 0.9; min-width: 2.4em; font-variant-numeric: lining-nums; }
+.fact > span { font-size: var(--t-sm); line-height: 1.45; }
+.fact small { display: block; color: #5d6361; font-size: var(--t-xs); }
+.fact[aria-pressed='true'] b { color: #9a3d1c; }
+.fact[data-layer='ice'][aria-pressed='true'] b { color: #2f6a86; }
+.suns { grid-column: 3 / span 8; }
+.suns .horizon { stroke: currentColor; stroke-width: 1.2; }
+.suns .tick { stroke: currentColor; }
+.suns .hatch { stroke: rgb(21 24 26 / 0.16); }
+.suns .sun { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; transition: stroke-dashoffset 2.2s var(--ease-in-out); }
+.suns .sun--june { stroke: #b4792a; }
+.suns .sun--dec { stroke: #2f6a86; }
+.js .fieldchart:not(.is-in) .sun { stroke-dashoffset: 1; }
+.js .fieldchart:not(.is-in) .volcano > g { transform: scale(0); }
+
+/* ── expedition instruments ───────────────────────────── */
+.tool svg { width: 100%; height: auto; display: block; overflow: visible; }
+.tool text { fill: var(--ice); font-family: var(--serif); font-style: italic; font-size: 17px; }
+.tool .small { font-family: var(--sans); font-style: normal; font-size: 12px; fill: #c5cac8; }
+.plate { position: relative; border: 1px solid rgb(232 235 231 / 0.35); background: linear-gradient(180deg, #070d18, #13222a); padding: 6px; }
+.plate canvas { display: block; width: 100%; height: auto; }
+.plate__read { position: absolute; left: 1rem; top: 0.75rem; margin: 0; display: grid; }
+.plate__read b { font-family: var(--serif); font-weight: 300; font-size: var(--t-2xl); line-height: 1; }
+.plate__read em { font-family: var(--serif); font-size: var(--t-md); text-shadow: 0 0 10px #000; }
+.kp-range { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1rem; margin-top: 0.75rem; font-size: var(--t-xs); }
+.kp-range input { width: 100%; height: 28px; margin: 0; accent-color: #8fe3b0; cursor: ew-resize; }
+
+.section-ice .glacier { fill: rgb(126 196 222 / 0.3); }
+.section-ice .strata { fill: none; stroke: rgb(232 235 231 / 0.3); stroke-width: 1; }
+.section-ice .bed { fill: none; stroke: var(--tephra); stroke-width: 2.5; }
+.section-ice .edge { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linejoin: round; }
+.section-ice .cave { fill: #061b26; stroke: #9fe0f2; stroke-width: 1.5; }
+.section-ice .rock { fill: var(--tephra); }
+.section-ice .route-line { fill: none; stroke: #ffd58f; stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+.person { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.person circle { fill: currentColor; stroke: none; }
+.section-ice .stop circle { fill: var(--ice); }
+.section-ice .stop text { fill: var(--basalt); font-family: var(--sans); font-style: normal; font-weight: 600; font-size: 12px; }
+.steps time { color: #ffd58f; }
+
+.seismo .grid { stroke: rgb(232 235 231 / 0.13); }
+.seismo .trace { fill: none; stroke: #ff8a45; stroke-width: 1.4; stroke-linejoin: round; }
+.seismo .break { stroke: var(--ice); stroke-width: 1.5; }
+.seismo .lava { fill: #ffa766; }
+.seismo .year { font-size: 18px; }
+
+.gauge .band { fill: none; stroke-width: 9; }
+.gauge .cold { stroke: #6fa8c9; }
+.gauge .mild { stroke: #cbbd98; }
+.gauge .hot { stroke: #e0724a; }
+.gauge .tick { stroke: rgb(232 235 231 / 0.7); }
+.gauge .flag { stroke: var(--ice); }
+.gauge .needle { transform-origin: 230px 190px; transform: rotate(152deg); transition: transform 2s cubic-bezier(0.34, 1.25, 0.5, 1) 0.3s; fill: var(--ice); }
+.gauge .pin { fill: var(--basalt); stroke: var(--ice); stroke-width: 2; }
+.gauge .reading { font-style: normal; font-size: 34px; }
+.gauge .steam { fill: none; stroke: rgb(232 235 231 / 0.5); stroke-width: 1.5; stroke-linecap: round; transition: opacity 1.5s calc(1.4s + var(--d)); }
+.js .panel:not(.is-in) .gauge .needle { transform: rotate(0deg); }
+.js .panel:not(.is-in) .gauge .steam { opacity: 0; }
+
+.draw { stroke-dasharray: 1; transition: stroke-dashoffset 2.2s var(--ease-in-out) 0.2s; }
+.js .panel:not(.is-in) .draw { stroke-dashoffset: 1; }
+
+/* ── house drawing sheets ─────────────────────────────── */
+.house__section { grid-row: 3; margin-top: clamp(1rem, 3vw, 2.5rem); color: var(--ice); }
+.house--a .house__section { grid-column: 1 / -1; }
+.house--b .house__section, .house--c .house__section { grid-column: 1 / -1; }
+.house__section figcaption { color: #4d5351; font-family: var(--serif); font-style: italic; font-size: var(--t-lg); max-width: none; }
+.sheet { background: var(--basalt); padding: clamp(6px, 1vw, 14px); }
+.sheet svg { display: block; width: 100%; height: auto; max-height: 78vh; border: 1px solid rgb(232 235 231 / 0.3); }
+.sheet .grid { stroke: rgb(232 235 231 / 0.055); }
+.sheet text { fill: var(--ice); font-family: var(--serif); font-style: italic; font-size: 14px; }
+.sheet .small { font-family: var(--sans); font-style: normal; font-size: 10px; fill: #aab1ae; }
+.sheet .titleblock path { fill: var(--basalt); stroke: rgb(232 235 231 / 0.5); }
+.sheet .titleblock text:first-of-type { font-size: 19px; font-style: normal; }
+.sheet .ln { fill: none; stroke: var(--ice); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+.sheet .cut { stroke-width: 4; }
+.sheet .ground { stroke: var(--tephra); stroke-width: 2.5; }
+.sheet .far { stroke: #7d8886; }
+.sheet .accent { stroke: #f0a35e; stroke-width: 2.5; }
+.sheet .hatch { stroke: rgb(181 164 135 / 0.35); }
+.sheet .room { fill: #2b3133; }
+.sheet .void { fill: rgb(240 195 122 / 0.16); }
+.sheet .glass { fill: rgb(126 196 222 / 0.35); stroke: #9fd3e6; }
+.sheet .clad, .sheet .furn, .sheet .moss, .sheet .lead path, .sheet .dim path { fill: none; stroke: var(--ice); stroke-width: 1; }
+.sheet .moss { stroke: var(--moss); stroke-width: 1.5; }
+.sheet .lead path { stroke: rgb(232 235 231 / 0.55); }
+.sheet .lead circle { fill: #f0a35e; }
+.sheet .dim path { stroke: var(--tephra); }
+.sheet .dim text { fill: var(--tephra); }
+.sheet .wind { fill: none; stroke: #9fd3e6; stroke-width: 1.4; stroke-dasharray: 8 7; }
+.sheet .aur { fill: none; stroke: #8fe3b0; stroke-width: 2; opacity: 0.8; }
+.sheet .water { fill: rgb(95 165 200 / 0.45); }
+.sheet .water-fall, .sheet .ripple { fill: none; stroke: #bfe4f2; stroke-width: 1.2; }
+.sheet .mount { fill: rgb(125 136 134 / 0.18); }
+.sheet .steam-d { fill: none; stroke: rgb(232 235 231 / 0.45); stroke-width: 1.3; }
+.sheet .sight { fill: none; stroke: #f0a35e; stroke-width: 1; stroke-dasharray: 3 5; }
+.js .house__section .ln { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s var(--ease-in-out); }
+.js .house__section.is-in .ln { stroke-dashoffset: 0; }
+.js .house__section .lead, .js .house__section .dim, .js .house__section .wind, .js .house__section .aur { transition: opacity 0.9s 1.4s; }
+.js .house__section:not(.is-in) .lead, .js .house__section:not(.is-in) .dim, .js .house__section:not(.is-in) .wind, .js .house__section:not(.is-in) .aur { opacity: 0; }
+
+/* ── atlas: images stack, newest on top ───────────────── */
+.atlas__frame { z-index: 0; }
+.atlas__frame.is-first { z-index: 1; }
+
+/* ── closing: the enquiry as a travel ticket ──────────── */
+.enquire { grid-column: 7 / -1; background: var(--ice); color: var(--basalt); gap: 0; box-shadow: 0 30px 60px rgb(0 0 0 / 0.35); }
+.ticket__main { display: grid; gap: 1.1rem; padding: clamp(1.25rem, 2.5vw, 2rem); }
+.enquire__lede { color: var(--basalt); }
+.enquire .field { color: #4d5351; }
+.enquire .field input, .enquire .field select { color: var(--basalt); border-color: rgb(21 24 26 / 0.35); }
+.enquire .field input:focus, .enquire .field select:focus { border-color: #8a6d3f; }
+.enquire .button { background: var(--basalt); border-color: var(--basalt); color: var(--ice); }
+.enquire .button:hover { background: transparent; color: var(--basalt); }
+.enquire__status { color: #6d4f22; }
+.ticket__stub { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 1.25rem clamp(1.25rem, 2.5vw, 2rem); border-top: 2px dashed rgb(21 24 26 / 0.35); }
+.ticket__stub::before, .ticket__stub::after { content: ''; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: #202427; }
+.ticket__stub::before { left: -10px; }
+.ticket__stub::after { right: -10px; }
+.ticket__stub p { margin: 0; display: grid; gap: 0.2rem; font-size: var(--t-xs); color: #4d5351; }
+.ticket__stub b { font-family: var(--serif); font-weight: 400; font-size: var(--t-xl); line-height: 1; color: var(--basalt); }
+.final__title { grid-column: 1 / span 6; align-self: center; }
+.final__inner { align-items: center; }
+
+@media (max-width: 899px) {
+  .chart, .keyfacts, .suns { grid-column: 1 / -1; }
+  .chart .volcano text, .chart .small, .chart .note { display: none; }
+  .chart text { font-size: 32px; }
+  .chart .big { font-size: 44px; }
+  .chart .volcano path { transform: scale(1.7); }
+  .enquire, .final__title { grid-column: 1 / -1; }
+  .sheet .titleblock, .sheet .lead, .sheet text:not(.dim text) { display: none; }
+  .sheet .dim text { font-size: 20px; }
+  .house .house__section { grid-column: 1 / -1; grid-row: auto; }
+  .plate canvas { height: 108px; object-fit: cover; object-position: bottom; }
+  .plate__read b { font-size: var(--t-xl); }
+  .plate__read em { font-size: var(--t-sm); }
+  .section-ice { max-height: 108px; }
+  .seismo, .gauge { max-height: 124px; }
+}
+@media (min-width: 900px) and (max-height: 760px) {
+  .tool svg { max-height: 30vh; }
+  .plate canvas { height: 27vh; object-fit: cover; object-position: bottom; }
+}
