@@ -81,6 +81,8 @@ function meridian() {
   const marked = $$('[data-place]:not(.panel)');
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
+      // inside the stacked chapters, the chapter on stage names the place
+      if (e.target.id === 'expeditions' && root.classList.contains('staged') && $('.stack').getBoundingClientRect().top <= 0) return;
       if (e.isIntersecting && placeEl.textContent !== e.target.dataset.place) {
         placeEl.textContent = e.target.dataset.place;
       }
