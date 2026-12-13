@@ -452,7 +452,7 @@ function form() {
     email.setAttribute('aria-invalid', String(!email.validity.valid || !email.value));
     if (!name.value.trim()) { status.textContent = 'Informe seu nome para sabermos a quem responder.'; name.focus(); return; }
     if (!email.value || !email.validity.valid) { status.textContent = 'Informe um e-mail válido, como nome@exemplo.com.'; email.focus(); return; }
-    status.textContent = `Pedido enviado, ${name.value.trim().split(' ')[0]}. Nossa equipe vai escrever para você em até dois dias.`;
+    status.textContent = `Tudo certo, ${name.value.trim().split(' ')[0]}. Como este site é uma demonstração, nada foi enviado.`;
     f.reset();
   });
 }

@@ -548,6 +548,7 @@ figcaption { font-size: var(--t-xs); line-height: 1.4; color: var(--mineral); ma
 }
 .enquire { grid-column: 8 / -1; display: grid; gap: 1.25rem; }
 .enquire__lede { margin: 0 0 0.5rem; color: rgb(232 235 231 / 0.85); line-height: 1.6; }
+.enquire__demo { margin: 0; padding: 0.6rem 0.75rem; border: 1px dashed currentColor; font-size: var(--t-sm); line-height: 1.5; }
 .enquire__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
 .field { display: grid; gap: 0.35rem; font-size: var(--t-xs); color: var(--mineral); }
 .field input, .field select {
