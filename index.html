@@ -12,8 +12,8 @@
       href="https://images.unsplash.com/photo-1500043357865-c6b8827edf10?auto=format&fit=crop&w=1600&q=72"
       imagesrcset="https://images.unsplash.com/photo-1500043357865-c6b8827edf10?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1500043357865-c6b8827edf10?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1500043357865-c6b8827edf10?auto=format&fit=crop&w=2200&q=72 2200w"
       imagesizes="100vw" />
-    <script type="module" crossorigin src="/Northbound/assets/index-DM2CANQf.js"></script>
-    <link rel="stylesheet" crossorigin href="/Northbound/assets/index-BH9ZtwP4.css">
+    <script type="module" crossorigin src="/Northbound/assets/index-Dp4dDVQO.js"></script>
+    <link rel="stylesheet" crossorigin href="/Northbound/assets/index-CeUiut39.css">
   </head>
   <body>
     <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -199,6 +199,7 @@
         </div>
 
         <div class="stack">
+          <div class="stage">
           <article class="panel panel--1" data-lat="65.68" data-place="Norte da Islândia">
             <figure class="panel__media"><img alt="Aurora verde em arco sobre uma cordilheira coberta de neve" sizes="100vw" loading="lazy" decoding="async" / src="https://images.unsplash.com/photo-1709113494976-914ebb8929a9?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1709113494976-914ebb8929a9?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1709113494976-914ebb8929a9?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1709113494976-914ebb8929a9?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1709113494976-914ebb8929a9?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1709113494976-914ebb8929a9?auto=format&fit=crop&w=2200&q=72 2200w"></figure>
             <h3 class="panel__name">Auroras <em>boreais</em></h3>
@@ -229,7 +230,7 @@
               <p class="panel__desc">A península de Reykjanes despertou depois de oitocentos anos. Caminhamos pelos campos de lava mais novos com um geólogo, e só até onde os mapas da defesa civil permitem.</p>
               <dl class="panel__facts"><div><dt>Duração</dt><dd>1 dia</dd></div><div><dt>Nível</dt><dd>Fácil</dd></div></dl>
             </div>
-            <div class="tool tool--time" data-draw="seismo"></div>
+            <div class="tool tool--time" data-draw="eruptions"></div>
           </article>
 
           <article class="panel panel--4" data-lat="64.02" data-place="Hengill">
@@ -240,8 +241,9 @@
               <p class="panel__desc">Uma trilha pelo vale de Hengill para se banhar num rio quente e, depois, dois dias lentos na Casa de Banhos Lón, sem nada na agenda além da piscina e da maré.</p>
               <dl class="panel__facts"><div><dt>Duração</dt><dd>3 dias</dd></div><div><dt>Base</dt><dd>Casa de Banhos Lón</dd></div></dl>
             </div>
-            <div class="tool tool--temp" data-draw="gauge"></div>
+            <div class="tool tool--temp" data-draw="temps"></div>
           </article>
+          </div>
         </div>
       </section>
 
@@ -340,10 +342,10 @@
           <div class="light__panel">
             <div class="light__readout" aria-live="polite">
               <p class="light__month">Dezembro</p>
-              <p class="light__hours"><span class="light__num">4,3</span><span class="light__unit">horas de sol</span></p>
+              <p class="light__hours"><span class="light__num">4</span><span class="light__unit">horas de sol</span></p>
               <dl class="light__times">
-                <div><dt>Nasce</dt><dd data-time="rise">11h15</dd></div>
-                <div><dt>Se põe</dt><dd data-time="set">15h33</dd></div>
+                <div><dt>Nasce</dt><dd data-time="rise">11h19</dd></div>
+                <div><dt>Se põe</dt><dd data-time="set">15h29</dd></div>
               </dl>
               <p class="light__note">Hora azul ao meio-dia, noites longas para a aurora e estradas que pedem um motorista cuidadoso.</p>
             </div>
@@ -377,7 +379,7 @@
               </ul>
             </div>
           </div>
-          <p class="light__source">Reykjavík, dia 15 de cada mês. Horários aproximados.</p>
+          <p class="light__source">Reykjavík, dia 15 de cada mês. Horários aproximados, duração arredondada.</p>
         </div>
       </section>
 
@@ -414,6 +416,8 @@
             <p class="enquire__status" role="status" aria-live="polite"></p>
             </div>
             <div class="ticket__stub" aria-live="polite">
+              <h3 class="ticket__title">Resumo da viagem</h3>
+              <p class="ticket__hint">Muda conforme o mês escolhido no formulário.</p>
               <p>Mês<b data-stub="month">A definir</b></p>
               <p>Luz por dia<b data-stub="light">4 a 21 h</b></p>
               <p>Aurora<b data-stub="aurora">Set a mar</b></p>
