@@ -81,37 +81,32 @@
 .kp-range { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1rem; margin-top: 0.75rem; font-size: var(--t-xs); }
 .kp-range input { width: 100%; height: 28px; margin: 0; accent-color: #8fe3b0; cursor: ew-resize; }
 
-.section-ice .glacier { fill: rgb(126 196 222 / 0.3); }
-.section-ice .strata { fill: none; stroke: rgb(232 235 231 / 0.3); stroke-width: 1; }
+.section-ice .glacier { fill: rgb(126 196 222 / 0.34); }
 .section-ice .bed { fill: none; stroke: var(--tephra); stroke-width: 2.5; }
-.section-ice .edge { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linejoin: round; }
+.section-ice .edge { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linejoin: round; }
 .section-ice .cave { fill: #061b26; stroke: #9fe0f2; stroke-width: 1.5; }
-.section-ice .rock { fill: var(--tephra); }
-.section-ice .route-line { fill: none; stroke: #ffd58f; stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
-.person { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
-.person circle { fill: currentColor; stroke: none; }
+.section-ice .route-line { fill: none; stroke: #ffd58f; stroke-width: 3; stroke-dasharray: 3 8; stroke-linecap: round; }
 .section-ice .stop circle { fill: var(--ice); }
-.section-ice .stop text { fill: var(--basalt); font-family: var(--sans); font-style: normal; font-weight: 600; font-size: 12px; }
+.section-ice .stop text { fill: var(--basalt); font-family: var(--sans); font-style: normal; font-weight: 700; font-size: 18px; }
+.tool .section-ice > text { font-size: 22px; }
 .steps time { color: #ffd58f; }
 
-.seismo .grid { stroke: rgb(232 235 231 / 0.13); }
-.seismo .trace { fill: none; stroke: #ff8a45; stroke-width: 1.4; stroke-linejoin: round; }
-.seismo .break { stroke: var(--ice); stroke-width: 1.5; }
-.seismo .lava { fill: #ffa766; }
-.seismo .year { font-size: 18px; }
+.erupt { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
+.erupt li { display: grid; grid-template-rows: 1fr auto auto; justify-items: center; }
+.erupt__dots { display: flex; flex-direction: column-reverse; align-items: center; justify-content: flex-start; gap: 4px; min-height: 68px; width: 100%; padding-bottom: 8px; border-bottom: 1px solid rgb(232 235 231 / 0.45); }
+.erupt__dots i { width: 8px; height: 8px; border-radius: 50%; background: #ff9a5c; }
+.erupt time { padding-top: 0.4rem; font-family: var(--serif); font-size: var(--t-lg); }
+.erupt__count { font-size: var(--t-xs); color: #c5cac8; }
 
-.gauge .band { fill: none; stroke-width: 9; }
-.gauge .cold { stroke: #6fa8c9; }
-.gauge .mild { stroke: #cbbd98; }
-.gauge .hot { stroke: #e0724a; }
-.gauge .tick { stroke: rgb(232 235 231 / 0.7); }
-.gauge .flag { stroke: var(--ice); }
-.gauge .needle { transform-origin: 230px 190px; transform: rotate(152deg); transition: transform 2s cubic-bezier(0.34, 1.25, 0.5, 1) 0.3s; fill: var(--ice); }
-.gauge .pin { fill: var(--basalt); stroke: var(--ice); stroke-width: 2; }
-.gauge .reading { font-style: normal; font-size: 34px; }
-.gauge .steam { fill: none; stroke: rgb(232 235 231 / 0.5); stroke-width: 1.5; stroke-linecap: round; transition: opacity 1.5s calc(1.4s + var(--d)); }
-.js .panel:not(.is-in) .gauge .needle { transform: rotate(0deg); }
-.js .panel:not(.is-in) .gauge .steam { opacity: 0; }
+.temps { margin: 0; display: grid; gap: 0.6rem; }
+.temps__row { display: grid; grid-template-columns: 4.5rem 1fr; align-items: center; gap: 0.75rem; }
+.temps dt { font-size: var(--t-sm); }
+.temps dd { margin: 0; display: flex; align-items: center; gap: 0.6rem; }
+.temps i { height: 12px; width: calc(var(--w) * 0.75); background: #6fa8c9; transform-origin: left; transition: transform 1.2s var(--ease); }
+.temps__row--mild i { background: #cbbd98; }
+.temps__row--hot i { background: #e0724a; }
+.temps b { font-family: var(--serif); font-weight: 400; font-size: var(--t-lg); white-space: nowrap; }
+.js .panel:not(.is-in) .temps i { transform: scaleX(0); }
 
 .draw { stroke-dasharray: 1; transition: stroke-dashoffset 2.2s var(--ease-in-out) 0.2s; }
 .js .panel:not(.is-in) .draw { stroke-dashoffset: 1; }
@@ -132,10 +127,10 @@
 .enquire .button { background: var(--basalt); border-color: var(--basalt); color: var(--ice); }
 .enquire .button:hover { background: transparent; color: var(--basalt); }
 .enquire__status { color: #6d4f22; }
-.ticket__stub { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 1.25rem clamp(1.25rem, 2.5vw, 2rem); border-top: 2px dashed rgb(21 24 26 / 0.35); }
-.ticket__stub::before, .ticket__stub::after { content: ''; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: #202427; }
-.ticket__stub::before { left: -10px; }
-.ticket__stub::after { right: -10px; }
+.ticket__stub { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem 1rem; padding: 1.25rem clamp(1.25rem, 2.5vw, 2rem); border-top: 1px solid rgb(21 24 26 / 0.2); background: rgb(21 24 26 / 0.06); }
+.ticket__title, .ticket__stub .ticket__hint { grid-column: 1 / -1; }
+.ticket__title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: var(--t-lg); }
+.ticket__stub .ticket__hint { margin-bottom: 0.6rem; }
 .ticket__stub p { margin: 0; display: grid; gap: 0.2rem; font-size: var(--t-xs); color: #4d5351; }
 .ticket__stub b { font-family: var(--serif); font-weight: 400; font-size: var(--t-xl); line-height: 1; color: var(--basalt); }
 .final__title { grid-column: 1 / span 6; align-self: center; }
@@ -151,10 +146,26 @@
   .plate canvas { height: 108px; object-fit: cover; object-position: bottom; }
   .plate__read b { font-size: var(--t-xl); }
   .plate__read em { font-size: var(--t-sm); }
-  .section-ice { max-height: 108px; }
-  .seismo, .gauge { max-height: 124px; }
+  .section-ice { max-height: 92px; }
+  .erupt__dots { min-height: 56px; gap: 2px; }
+  .erupt__dots i { width: 6px; height: 6px; }
+  .temps { gap: 0.3rem; }
 }
 @media (min-width: 900px) and (max-height: 760px) {
   .tool svg { max-height: 30vh; }
   .plate canvas { height: 27vh; object-fit: cover; object-position: bottom; }
 }
+
+@media (min-width: 900px) and (max-height: 700px) {
+  .panel .panel__name { font-size: min(9vw, 15vh); }
+  .tool { padding: 0.75rem 1rem; }
+  .tool .section-ice { max-height: 21vh; }
+  .tool__title { margin-bottom: 0.4rem; }
+}
+
+@media (max-width: 520px) {
+  .ticket__stub b { font-size: var(--t-lg); }
+}
+
+/* captions that sit on a photograph */
+.atlas__frame figcaption { text-shadow: 0 1px 10px rgb(12 14 16 / 0.95), 0 0 3px rgb(12 14 16 / 0.8); }

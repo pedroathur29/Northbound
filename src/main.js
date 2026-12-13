@@ -1,4 +1,5 @@
 import { drawings } from './drawings.js';
+import { NOON, halfArc, sunMonth } from './sun.js';
 
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -77,7 +78,7 @@ function meridian() {
   update();
 
   // place name: whichever marked section/panel crosses the middle of the screen
-  const marked = $$('[data-place]');
+  const marked = $$('[data-place]:not(.panel)');
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (e.isIntersecting && placeEl.textContent !== e.target.dataset.place) {
@@ -314,64 +315,85 @@ function atlas() {
   placeRing(0);
 }
 
-/* ── expeditions: each panel settles back as the next arrives ── */
+/* ── expeditions: one stage, one chapter at a time ─────── */
 function stack() {
+  const track = $('.stack');
   const panels = $$('.panel');
-  // instruments draw once their panel is well on screen
-  const seen = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); seen.unobserve(e.target); } });
-  }, { threshold: 0.6 });
-  panels.forEach((p) => seen.observe(p));
-  if (reduce) return;
-  panels.forEach((panel, i) => {
-    const next = panels[i + 1];
-    if (!next) return;
-    gsap.fromTo(panel, { scale: 1, '--dim': 0 }, {
-      scale: 0.92, '--dim': 0.65, ease: 'none',
-      scrollTrigger: { trigger: next, start: 'top bottom', end: 'top top', scrub: true },
+  // short screens and reduced motion: the chapters simply follow one another
+  if (reduce || !matchMedia('(min-height: 560px)').matches) {
+    const seen = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); seen.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    panels.forEach((p) => seen.observe(p));
+    return;
+  }
+  root.classList.add('staged');
+  const last = panels.length - 1;
+  const placeEl = $('.meridian__place');
+  const ramp = (u, a, b) => { const x = Math.min(1, Math.max(0, (u - a) / (b - a))); return x * x * (3 - 2 * x); };
+  let at = 0;
+
+  // at = 0 is the first chapter at rest, 1 the second, and so on
+  const render = (progress) => {
+    at = progress * last;
+    const current = Math.round(at);
+    panels.forEach((panel, i) => {
+      const photo = i === 0 ? 1 : ramp(at - (i - 1), 0.25, 0.75);
+      const words = (i === 0 ? 1 : ramp(at - (i - 1), 0.62, 0.86)) * (1 - ramp(at - i, 0.14, 0.38));
+      panel.style.opacity = photo;
+      panel.style.setProperty('--c', words);
+      panel.classList.toggle('is-current', i === current);
+      if (i === current && words > 0.5) panel.classList.add('is-in');
+      $('.panel__media img', panel).style.transform = `scale(${1.06 - 0.06 * photo})`;
     });
+  };
+
+  const st = ScrollTrigger.create({
+    trigger: track, start: 'top top', end: 'bottom bottom',
+    onUpdate: (self) => { render(self.progress); placeEl.textContent = panels[Math.round(at)].dataset.place; },
+    onRefresh: (self) => render(self.progress),
+    onToggle: (self) => { placeEl.textContent = panels[Math.round(at)].dataset.place; },
   });
-  panels.forEach((panel) => {
-    gsap.fromTo($('.panel__media img', panel), { scale: 1.15 }, {
-      scale: 1, ease: 'none',
-      scrollTrigger: { trigger: panel, start: 'top bottom', end: 'top top', scrub: true },
-    });
-  });
+  const restAt = (i) => st.start + ((st.end - st.start) * i) / last;
+  render(st.progress);
+
+  // when scrolling stops between two chapters, finish the move
+  let timer = 0, direction = 1, touching = false;
+  const settle = () => {
+    if (touching || scrollY <= st.start || scrollY >= st.end) return;
+    const from = Math.floor(at), u = at - from;
+    if (u < 0.01 || u > 0.99) return;
+    const to = direction > 0 ? (u > 0.1 ? from + 1 : from) : (u < 0.9 ? from : from + 1);
+    lenis.scrollTo(restAt(to), { duration: 0.8 });
+  };
+  const wait = () => { clearTimeout(timer); timer = setTimeout(settle, 220); };
+  lenis.on('scroll', (l) => { if (l.direction) direction = l.direction; wait(); });
+  addEventListener('touchstart', () => { touching = true; }, { passive: true });
+  addEventListener('touchend', () => { touching = false; wait(); }, { passive: true });
+
+  // keyboard focus on a hidden chapter brings it on stage
+  panels.forEach((panel, i) => panel.addEventListener('focusin', () => {
+    if (Math.abs(at - i) > 0.05) lenis.scrollTo(restAt(i), { immediate: true });
+  }));
 }
 
 /* ── light: a year of daylight ─────────────────────────── */
-const MONTHS = [
-  ['Janeiro', 5.1, 'Dias curtos, sol baixo e as melhores chances para as cavernas de gelo. A luz fica rosada por horas perto do meio-dia.'],
-  ['Fevereiro', 8.0, 'Dias mais longos com neve funda ainda no chão. Um mês ótimo para juntar aurora e caminhadas na geleira.'],
-  ['Março', 11.3, 'O mês do equinócio. Dia e noite do mesmo tamanho, auroras fortes e as primeiras estradas de montanha reabrindo.'],
-  ['Abril', 14.8, 'A neve recua das planícies. Estradas tranquilas, aves migratórias e uma luz suave no fim do dia.'],
-  ['Maio', 18.3, 'As noites quase não escurecem. Os papagaios-do-mar voltam às falésias e a costa fica verde.'],
-  ['Junho', 20.9, 'O sol da meia-noite. O sol mal desce abaixo do horizonte e o céu nunca escurece.'],
-  ['Julho', 19.6, 'As estradas do planalto estão abertas. O mês mais quente e a única época de chegar fácil a Landmannalaugar.'],
-  ['Agosto', 16.2, 'Fim do verão, o primeiro anoitecer de verdade e, nas noites limpas do fim do mês, a primeira aurora.'],
-  ['Setembro', 12.8, 'Cores de outono no musgo e nas bétulas, e a temporada de auroras começa para valer.'],
-  ['Outubro', 9.4, 'Luz de tempestade, primeira neve nos picos e noites longas perto da lareira.'],
-  ['Novembro', 6.1, 'As cavernas de gelo reabrem. Dias curtos ao ar livre e noites longas olhando o céu.'],
-  ['Dezembro', 4.3, 'Hora azul ao meio-dia, noites longas para a aurora e estradas que pedem um motorista cuidadoso.'],
+const NOTES = [
+  'Dias curtos, sol baixo e as melhores chances para as cavernas de gelo. A luz fica rosada por horas perto do meio-dia.',
+  'Dias mais longos com neve funda ainda no chão. Um mês ótimo para juntar aurora e caminhadas na geleira.',
+  'O mês do equinócio. Dia e noite do mesmo tamanho, auroras fortes e as primeiras estradas de montanha reabrindo.',
+  'A neve recua das planícies. Estradas tranquilas, aves migratórias e uma luz suave no fim do dia.',
+  'As noites quase não escurecem. Os papagaios-do-mar voltam às falésias e a costa fica verde.',
+  'O sol da meia-noite. O sol mal desce abaixo do horizonte e o céu nunca escurece.',
+  'As estradas do planalto estão abertas. O mês mais quente e a única época de chegar fácil a Landmannalaugar.',
+  'Fim do verão, o primeiro anoitecer de verdade e, nas noites limpas do fim do mês, a primeira aurora.',
+  'Cores de outono no musgo e nas bétulas, e a temporada de auroras começa para valer.',
+  'Luz de tempestade, primeira neve nos picos e noites longas perto da lareira.',
+  'As cavernas de gelo reabrem. Dias curtos ao ar livre e noites longas olhando o céu.',
+  'Hora azul ao meio-dia, noites longas para a aurora e estradas que pedem um motorista cuidadoso.',
 ];
 
-const dec = (n) => n.toFixed(1).replace('.', ',');
-
 /* the year in Reykjavík: hours of the day against months */
-const NOON = 13.4; // solar noon on Iceland's clock
-const clock = (t) => {
-  const min = Math.round((((t % 24) + 24) % 24) * 60);
-  return `${Math.floor(min / 60) % 24}h${String(min % 60).padStart(2, '0')}`;
-};
-// half the arc, in hours, that the sun spends above a given altitude
-const halfArc = (day, alt) => {
-  const rad = Math.PI / 180;
-  const lat = 64.15 * rad;
-  const decl = 23.44 * Math.sin((2 * Math.PI * (day - 81)) / 365) * rad;
-  const cos = (Math.sin(alt * rad) - Math.sin(lat) * Math.sin(decl)) / (Math.cos(lat) * Math.cos(decl));
-  return Math.acos(Math.max(-1, Math.min(1, cos))) / rad / 15;
-};
-
 function yearChart(svg) {
   const band = (alt, cls) => {
     const top = [], bottom = [];
@@ -394,28 +416,29 @@ function light() {
   const area = $('.yearchart__area');
   const radios = $$('input[name="light-month"]');
   const num = $('.light__num');
-  const shown = { v: 4.3 };
-  yearChart($('.yearchart__area svg'));
+  const shown = { v: 4 };
+  const svg = $('.yearchart__area svg');
+  yearChart(svg);
 
   const set = (i, animate = true) => {
-    const [m, h, n] = MONTHS[i];
-    const half = halfArc(i * 30.42 + 15, -0.83);
+    const s = sunMonth(i);
     radios[i].checked = true;
-    $('.light__month').textContent = m;
-    $('.light__note').textContent = n;
-    $$('[data-time="rise"]').forEach((el) => { el.textContent = clock(NOON - half); });
-    $$('[data-time="set"]').forEach((el) => { el.textContent = clock(NOON + half); });
+    $('.light__month').textContent = s.name;
+    $('.light__note').textContent = NOTES[i];
+    $$('[data-time="rise"]').forEach((el) => { el.textContent = s.riseText; });
+    $$('[data-time="set"]').forEach((el) => { el.textContent = s.setText; });
+    svg.setAttribute('aria-label', `Gráfico do ano em Reykjavík. ${s.name}: cerca de ${s.hours} horas de sol, das ${s.riseText} às ${s.setText}.`);
     // tags sit on the side of the line that has room
     $('.yearchart__cursor').classList.toggle('is-left', i > 6);
     area.style.setProperty('--x', `${((i + 0.5) / 12) * 100}%`);
-    area.style.setProperty('--rise', `${((NOON - half) / 24) * 100}%`);
-    area.style.setProperty('--set', `${Math.min(100, ((NOON + half) / 24) * 100)}%`);
-    sec.style.setProperty('--summer', String(Math.max(0, Math.min(1, (h - 9) / 8))));
+    area.style.setProperty('--rise', `${(s.rise / 24) * 100}%`);
+    area.style.setProperty('--set', `${Math.min(100, (s.set / 24) * 100)}%`);
+    sec.style.setProperty('--summer', String(Math.max(0, Math.min(1, (s.hours - 9) / 8))));
     if (animate && !reduce) {
-      gsap.to(shown, { v: h, duration: 0.6, ease: 'power3.out', overwrite: true, onUpdate: () => { num.textContent = dec(shown.v); } });
+      gsap.to(shown, { v: s.hours, duration: 0.6, ease: 'power3.out', overwrite: true, onUpdate: () => { num.textContent = Math.round(shown.v); } });
     } else {
-      shown.v = h;
-      num.textContent = dec(h);
+      shown.v = s.hours;
+      num.textContent = s.hours;
     }
   };
 
@@ -435,10 +458,11 @@ function light() {
 function form() {
   const f = $('.enquire');
   const stub = (k) => $(`[data-stub="${k}"]`, f);
+  const all = Array.from({ length: 12 }, (_, i) => sunMonth(i).hours);
   const fill = () => {
     const i = f.elements.month.selectedIndex - 1;
-    stub('month').textContent = i < 0 ? 'A definir' : MONTHS[i][0];
-    stub('light').textContent = i < 0 ? '4 a 21 h' : `${dec(MONTHS[i][1])} h`;
+    stub('month').textContent = i < 0 ? 'A definir' : sunMonth(i).name;
+    stub('light').textContent = i < 0 ? `${Math.min(...all)} a ${Math.max(...all)} h` : `${sunMonth(i).hours} h`;
     stub('aurora').textContent = i < 0 ? 'Set a mar' : (i <= 2 || i >= 8) ? 'Temporada' : i === 7 ? 'Fim do mês' : 'Sem noite';
   };
   f.elements.month.addEventListener('change', fill);

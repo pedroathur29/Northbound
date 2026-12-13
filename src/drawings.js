@@ -2,6 +2,8 @@
  * Northbound's drawings. One visual language for all of them: a field chart.
  * Hatching, survey ticks, italic serif annotations, real coordinates.
  */
+import { sunMonth } from './sun.js';
+
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const f = (n) => n.toFixed(1);
@@ -94,18 +96,18 @@ function chart() {
 function sunCompare() {
   const el = $('[data-draw="suns"]');
   if (!el) return;
-  const at = (h, m = 0) => `${f(((h + m / 60) / 24) * 100)}%`;
-  const day = (name, hours, rise, set, dusk, riseText, setText) => `<div class="day">
+  const pct = (t) => `${f((t / 24) * 100)}%`;
+  const day = ({ name, hours, rise, set, riseText, setText, dusk }) => `<div class="day">
     <p class="day__name"><b>${name}</b> ${hours} horas de sol</p>
-    <div class="day__bar${dusk ? '' : ' day__bar--bright'}" style="--rise:${rise};--set:${set};${dusk ? `--dawn:${dusk[0]};--nightfall:${dusk[1]}` : ''}" role="img" aria-label="${name}: o sol nasce às ${riseText} e se põe às ${setText}.">
+    <div class="day__bar${dusk ? '' : ' day__bar--bright'}" style="--rise:${pct(rise)};--set:${pct(set)};${dusk ? `--dawn:${pct(dusk[0])};--nightfall:${pct(dusk[1])}` : ''}" role="img" aria-label="${name}: o sol nasce às ${riseText} e se põe às ${setText}.">
       <i class="day__sun"></i>
     </div>
-    <p class="day__times" aria-hidden="true" style="--rise:${rise};--set:${set}"><span>nasce ${riseText}</span><span>se põe ${setText}</span></p>
+    <p class="day__times" aria-hidden="true" style="--rise:${pct(rise)};--set:${pct(set)}"><span>nasce ${riseText}</span><span>se põe ${setText}</span></p>
   </div>`;
   el.innerHTML = `<h3 class="suns__title">O mesmo lugar, dois dias bem diferentes</h3>
-    <p class="suns__how">Cada barra são as 24 horas de um dia em Reykjavík. O amarelo é o tempo com sol.</p>
-    ${day('Junho', 21, at(2, 52), at(23, 56), null, '2h52', '23h56')}
-    ${day('Dezembro', 4, at(11, 19), at(15, 29), [at(10), at(16, 48)], '11h19', '15h29')}
+    <p class="suns__how">Cada barra são as 24 horas do dia 15 em Reykjavík. O amarelo é o tempo com sol.</p>
+    ${day(sunMonth(5))}
+    ${day(sunMonth(11))}
     <div class="suns__axis" aria-hidden="true"><span>meia-noite</span><span>6h</span><span>meio-dia</span><span>18h</span><span>meia-noite</span></div>
     <ul class="suns__legend"><li class="is-day">Sol no céu</li><li class="is-dusk">Claro, mas sem sol</li><li class="is-night">Escuro</li></ul>`;
 }
@@ -176,77 +178,45 @@ function glacier() {
   const el = $('[data-draw="glacier"]');
   if (!el) return;
   const top = 'M0 188 C40 186 70 170 104 172 C150 150 170 120 230 108 L262 106 L272 150 L282 104 L330 92 L340 128 L352 90 C400 74 450 62 520 56 L600 40';
-  const strata = [18, 36, 56, 78].map((o) => `<path class="strata" d="M110 ${180 + o * 0.35}C190 ${130 + o} 330 ${100 + o} 600 ${44 + o * 1.5}"/>`).join('');
-  const rocks = [[30,196,9],[52,192,6],[70,198,11],[95,188,7],[118,184,5],[14,200,7]].map(([x, y, s]) => `<path class="rock" d="M${x - s} ${y}l${s * 0.6} -${s}l${s} ${s * 0.2}l${s * 0.5} ${s * 0.8}z"/>`).join('');
-  const person = (x, y) => `<g class="person" transform="translate(${x} ${y})"><circle cy="-15" r="2.6"/><path d="M0 -12V-5M0 -5L-3 0M0 -5L3 0M-3 -9L4 -8L7 0"/></g>`;
-  const stop = (n, x, y) => `<g class="stop" transform="translate(${x} ${y})"><circle r="10"/><text y="4" text-anchor="middle">${n}</text></g>`;
-  el.innerHTML = `<p class="tool__title">Um dia no gelo, em corte</p>
-    <svg class="section-ice" viewBox="0 0 600 230" role="img" aria-label="Corte de uma geleira: da morena, passando por fendas, até uma caverna de gelo.">
-      <path class="glacier" d="${top} L600 230 L104 230 Z"/>${strata}
-      <path class="bed" d="M0 204 C90 200 170 214 260 216 C380 214 480 196 600 200"/>
-      <path class="cave" d="M420 176 C424 130 452 112 486 118 C524 124 540 150 548 176 Z"/>
-      <path class="draw edge" pathLength="1" d="${top}"/>${rocks}
-      <path class="route-line" d="M30 182 C80 160 110 160 150 138 C200 100 240 90 262 92 C300 80 330 70 370 68 C420 70 450 100 470 150"/>
-      ${person(196, 119)}${person(212, 113)}${person(472, 176)}
-      ${stop(1, 30, 172)}${stop(2, 140, 144)}${stop(3, 306, 76)}${stop(4, 486, 140)}
-      <text class="label" x="246" y="170">fendas</text><text class="label" x="462" y="196">caverna</text><text class="label" x="4" y="224">morena</text>
+  const stop = (n, x, y) => `<g class="stop" transform="translate(${x} ${y})"><circle r="15"/><text y="6" text-anchor="middle">${n}</text></g>`;
+  const step = (n, t, what) => `<li><b>${n}</b><time>${t}</time>${what}</li>`;
+  el.innerHTML = `<p class="tool__title">Um dia no gelo, visto de lado</p>
+    <svg class="section-ice" viewBox="0 0 600 224" role="img" aria-label="Geleira vista em corte. A rota sai do chão, sobe pela borda do gelo, cruza as fendas e termina numa caverna dentro da geleira.">
+      <path class="glacier" d="${top} L600 214 L104 214 Z"/>
+      <path class="bed" d="M0 214 H600"/>
+      <path class="cave" d="M420 180 C424 130 452 112 486 118 C524 124 540 150 548 180 Z"/>
+      <path class="draw edge" pathLength="1" d="${top}"/>
+      <path class="route-line" d="M30 182 C80 160 110 160 150 138 C200 100 240 90 262 92 C300 80 330 70 370 68 C420 70 450 100 484 146"/>
+      ${stop(1, 30, 182)}${stop(2, 150, 138)}${stop(3, 306, 78)}${stop(4, 486, 150)}
+      <text x="220" y="192">gelo</text>
     </svg>
     <ol class="steps">
-      <li><time>8h</time>Saída de Skaftafell</li><li><time>10h</time>Morena e crampons</li>
-      <li><time>12h</time>Fendas azuis</li><li><time>15h</time>Caverna de gelo</li>
+      ${step(1, '8h', 'Saída de Skaftafell')}${step(2, '10h', 'Borda do gelo: crampons')}
+      ${step(3, '12h', 'Fendas azuis')}${step(4, '15h', 'Caverna de gelo')}
     </ol>`;
 }
 
-/* ── 3. volcano: the seismograph wakes up ──────────────── */
-function seismo() {
-  const el = $('[data-draw="seismo"]');
+/* ── 3. volcano: eruptions year by year ────────────────── */
+function eruptions() {
+  const el = $('[data-draw="eruptions"]');
   if (!el) return;
-  const r = rnd(91);
-  const bursts = [[262, 62], [322, 40], [372, 34], [404, 58], [438, 46], [466, 40], [498, 54], [538, 48], [570, 42]];
-  let d = 'M0 80';
-  for (let x = 3; x <= 600; x += 3) {
-    let amp = 1.6;
-    bursts.forEach(([bx, a]) => { const dx = x - bx; if (dx >= 0 && dx < 34) amp = Math.max(amp, a * Math.exp(-dx / 9)); });
-    d += `L${x} ${f(80 + (x % 6 ? 1 : -1) * amp * (0.6 + r() * 0.4))}`;
-  }
-  let grid = '';
-  for (let x = 0; x <= 600; x += 20) grid += `<line class="grid" x1="${x}" x2="${x}" y1="8" y2="152"/>`;
-  for (let y = 8; y <= 152; y += 24) grid += `<line class="grid" x1="0" x2="600" y1="${y}" y2="${y}"/>`;
-  const year = (x, t) => `<text class="year" x="${x}" y="176" text-anchor="middle">${t}</text>`;
-  el.innerHTML = `<p class="tool__title">O sismógrafo de Reykjanes</p>
-    <svg class="seismo" viewBox="0 0 600 182" role="img" aria-label="Traçado de sismógrafo: calmo desde 1240 por cerca de 780 anos, depois picos a cada erupção de 2021 a 2025.">
-      ${grid}<path class="draw trace" pathLength="1" d="${d}"/>
-      <path class="break" d="M148 62l-10 36M164 62l-10 36"/>
-      <text class="label" x="14" y="40">780 anos de silêncio</text><text class="label lava" x="262" y="14">acorda</text>
-      ${year(20, '1240')}${year(262, '2021')}${year(322, '22')}${year(384, '23')}${year(468, '24')}${year(554, '25')}
-    </svg>
-    <p class="tool__note">Cada pico é uma fase de atividade. A amplitude é ilustrativa.</p>`;
+  const years = [[2021, 1], [2022, 1], [2023, 2], [2024, 6], [2025, 2]];
+  el.innerHTML = `<p class="tool__title">Erupções em Reykjanes</p>
+    <ol class="erupt">${years.map(([y, n]) => `<li>
+      <span class="erupt__dots" aria-hidden="true">${'<i></i>'.repeat(n)}</span>
+      <time>${y}</time><span class="erupt__count">${n}</span></li>`).join('')}</ol>
+    <p class="tool__note">Cada ponto é uma erupção, e o número é o total do ano. Antes de 2021, foram cerca de 800 anos sem nenhuma. Registro até agosto de 2025.</p>`;
 }
 
-/* ── 4. thermal: a dial that climbs to the pool ────────── */
-function gauge() {
-  const el = $('[data-draw="gauge"]');
+/* ── 4. thermal: three temperatures side by side ───────── */
+function temps() {
+  const el = $('[data-draw="temps"]');
   if (!el) return;
-  const C = [230, 190];
-  const at = (t, r) => { const a = (180 + (t / 45) * 180) * RAD; return [C[0] + Math.cos(a) * r, C[1] + Math.sin(a) * r]; };
-  const arc = (a, b, r) => { const [x1, y1] = at(a, r), [x2, y2] = at(b, r); return `M${f(x1)} ${f(y1)}A${r} ${r} 0 0 1 ${f(x2)} ${f(y2)}`; };
-  let ticks = '';
-  for (let t = 0; t <= 45; t += 1) {
-    const major = t % 5 === 0;
-    const [x1, y1] = at(t, 148), [x2, y2] = at(t, major ? 134 : 141);
-    ticks += `<line class="tick" x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}"/>`;
-    if (t % 15 === 0) { const [tx, ty] = at(t, 120); ticks += `<text class="small" x="${f(tx)}" y="${f(ty + 4)}" text-anchor="middle">${t}°</text>`; }
-  }
-  const flag = (t, label, anchor) => { const [x1, y1] = at(t, 150), [x2, y2] = at(t, 172); return `<line class="flag" x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}"/><text class="label" x="${f(x2 + (anchor === 'end' ? -4 : 4))}" y="${f(y2)}" text-anchor="${anchor}">${label}</text>`; };
-  const steam = [0, 1, 2].map((i) => `<path class="steam" style="--d:${i * 0.4}s" d="M${200 + i * 30} 150c-10 -12 10 -18 0 -32s10 -20 2 -32"/>`).join('');
+  const rows = [['Ar', 4, 'cold'], ['Mar', 9, 'mild'], ['Piscina', 38, 'hot']];
   el.innerHTML = `<p class="tool__title">A água do seu fim de tarde</p>
-    <svg class="gauge" viewBox="0 0 460 232" role="img" aria-label="Mostrador de temperatura: ar a 4 graus, mar a 9 graus, piscina a 38 graus.">
-      <path class="band cold" d="${arc(0, 15, 158)}"/><path class="band mild" d="${arc(15, 30, 158)}"/><path class="band hot" d="${arc(30, 45, 158)}"/>
-      ${ticks}${flag(4, 'ar 4°', 'end')}${flag(9, 'mar 9°', 'end')}${flag(38, 'piscina 38°', 'start')}
-      ${steam}
-      <g class="needle"><path d="M${C[0] - 128} ${C[1]}L${C[0]} ${C[1] - 4}L${C[0]} ${C[1] + 4}Z"/></g><circle class="pin" cx="${C[0]}" cy="${C[1]}" r="9"/>
-      <text class="reading" x="${C[0]}" y="228" text-anchor="middle">38 °C</text>
-    </svg>`;
+    <dl class="temps">${rows.map(([name, t, cls]) => `<div class="temps__row temps__row--${cls}">
+      <dt>${name}</dt><dd><i style="--w:${(t / 38) * 100}%" aria-hidden="true"></i><b>${t} °C</b></dd></div>`).join('')}</dl>
+    <p class="tool__note">Valores aproximados de um dia frio.</p>`;
 }
 
 export function drawings({ reduce }) {
@@ -254,6 +224,6 @@ export function drawings({ reduce }) {
   sunCompare();
   aurora(reduce);
   glacier();
-  seismo();
-  gauge();
+  eruptions();
+  temps();
 }
