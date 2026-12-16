@@ -15,15 +15,22 @@ function unsplashImages() {
   return {
     name: 'northbound-unsplash-images',
     transformIndexHtml(html) {
-      return html.replace(/<img([^>]*?)\sdata-u="([^"]+)"([^>]*)>/g, (_, a, id, b) => {
+      const preloads = [];
+      const out = html.replace(/<img([^>]*?)\sdata-u="([^"]+)"([^>]*)>/g, (_, a, id, b) => {
         const attrs = a + b;
         const max = Number((attrs.match(/data-max="(\d+)"/) || [])[1] || 2200);
         const widths = WIDTHS.filter((w) => w <= max);
         const srcset = widths.map((w) => `${cdn(id, w)} ${w}w`).join(', ');
         const fallback = cdn(id, Math.min(1200, max));
         const clean = attrs.replace(/\sdata-max="\d+"/, '');
+        // the preload is written from the same list, so it can never ask for another size
+        if (/fetchpriority="high"/.test(attrs)) {
+          const sizes = (attrs.match(/sizes="([^"]+)"/) || [])[1] || '100vw';
+          preloads.push(`<link rel="preload" as="image" fetchpriority="high" href="${fallback}" imagesrcset="${srcset}" imagesizes="${sizes}" />`);
+        }
         return `<img${clean} src="${fallback}" srcset="${srcset}">`;
       });
+      return out.replace('<!-- preload-images -->', preloads.join('\n    '));
     },
   };
 }

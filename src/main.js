@@ -53,6 +53,12 @@ function heroIn() {
   });
 }
 
+/* the scroll cue only loops while the opening screen is in view */
+function heroRest() {
+  const hero = $('.hero');
+  new IntersectionObserver(([e]) => hero.classList.toggle('is-away', !e.isIntersecting)).observe(hero);
+}
+
 /* ── meridian: latitude follows the journey ────────────── */
 function meridian() {
   const fill = $('.meridian__fill');
@@ -486,6 +492,7 @@ function form() {
 /* ── boot ──────────────────────────────────────────────── */
 drawings({ reduce });
 heroIn();
+heroRest();
 meridian();
 nav();
 menu();

@@ -249,6 +249,8 @@ figcaption { font-size: var(--t-xs); line-height: 1.4; color: var(--mineral); ma
 @media (prefers-reduced-motion: no-preference) {
   .hero__scroll svg { animation: drift 2.6s var(--ease-in-out) infinite; }
 }
+/* a looping animation keeps the page working even when nobody can see it */
+.hero.is-away .hero__scroll svg { animation-play-state: paused; }
 @keyframes drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 .hero__caption { margin: 0; text-align: right; font-size: var(--t-xs); color: rgb(232 235 231 / 0.7); font-variant-numeric: tabular-nums; }
 
